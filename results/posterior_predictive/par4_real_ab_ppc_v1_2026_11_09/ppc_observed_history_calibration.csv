@@ -1,0 +1,15 @@
+condition,band_low,band_high,observed_opportunities,observed_continue_fraction,posterior_mean_expected_continue,posterior_q025,posterior_q975,valid_parameter_draws,interpretation
+A,1,10,17394,0.9993675980223066,0.9980645683973534,0.9977123053289542,0.9984063090444802,500,conditional on observed histories and exposures; parameter uncertainty only
+A,11,20,15875,0.9980472440944882,0.9955226634931617,0.9949332167510744,0.996114541207312,500,conditional on observed histories and exposures; parameter uncertainty only
+A,21,40,24695,0.9878922858878315,0.9899754633587854,0.9891713598138471,0.9908673247139043,500,conditional on observed histories and exposures; parameter uncertainty only
+A,41,60,14123,0.9791828931530128,0.9797366410576259,0.977928650287622,0.9813362297190505,500,conditional on observed histories and exposures; parameter uncertainty only
+A,61,80,6275,0.9684462151394422,0.9687009904929335,0.9657513427151413,0.9717913341091358,500,conditional on observed histories and exposures; parameter uncertainty only
+A,81,100,1979,0.9580596260737746,0.9459000200918285,0.9384388434533493,0.9528003911664881,500,conditional on observed histories and exposures; parameter uncertainty only
+A,101,128,249,0.8393574297188755,0.9197015985937486,0.8963922688558777,0.9376051546816612,500,conditional on observed histories and exposures; parameter uncertainty only
+B,1,10,17295,0.9979762937265105,0.9958012738327434,0.9950995958027556,0.9964124510825876,500,conditional on observed histories and exposures; parameter uncertainty only
+B,11,20,15153,0.9932026661387184,0.9903866790411369,0.9893443395111439,0.9912586245203776,500,conditional on observed histories and exposures; parameter uncertainty only
+B,21,40,20278,0.9759345103067364,0.977497531880909,0.9760908255694254,0.9789063517668726,500,conditional on observed histories and exposures; parameter uncertainty only
+B,41,60,8491,0.9576021670003533,0.9627765902624289,0.9600696377603073,0.9655166923176536,500,conditional on observed histories and exposures; parameter uncertainty only
+B,61,80,2726,0.9552457813646368,0.9544863979809408,0.9497037130436212,0.9596245906179888,500,conditional on observed histories and exposures; parameter uncertainty only
+B,81,100,720,0.9513888888888888,0.9462123234361147,0.9338447268856037,0.9561761785187142,500,conditional on observed histories and exposures; parameter uncertainty only
+B,101,128,200,0.955,0.9435341994158054,0.9207965103376676,0.9662172113292825,500,conditional on observed histories and exposures; parameter uncertainty only

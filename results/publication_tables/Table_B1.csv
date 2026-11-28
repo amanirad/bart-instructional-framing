@@ -1,0 +1,9 @@
+Model,Condition,Block,Iter./warm-up,Target accept.,Max depth
+M3,A,Full30,2000/1000,0.95,10
+M3,B,Full30,2000/1000,0.95,10
+M4,A,Full30,2000/1000,0.95,12
+M4,B,Full30,2000/1000,0.95,12
+M3,A,First20,4000/2000,0.99,11
+M3,B,First20,4000/2000,0.95,10
+M4,A,First20,2000/1000,0.99,12
+M4,B,First20,2000/1000,0.95,12

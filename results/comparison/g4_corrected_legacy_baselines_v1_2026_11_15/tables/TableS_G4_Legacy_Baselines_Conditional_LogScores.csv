@@ -1,0 +1,13 @@
+condition,model,score_window,scoring_estimator,conditional_log_likelihood_sum,decision_opportunities,conditional_log_likelihood_per_opportunity,subject_condition_blocks,warning
+A,M0_random,Full30_in_sample,fixed P(pump)=0.5,-55860.731281326,80590,-0.693147180559945,60,legacy plug-in scoring; not common posterior predictive/model selection score
+A,M0_random,Last10_after_First20,fixed P(pump)=0.5,-19159.2812178574,27641,-0.693147180559945,60,legacy plug-in scoring; not common posterior predictive/model selection score
+A,M1_individual_constant,Full30_in_sample,Jeffreys Beta posterior-mean plug-in,-5025.11045352211,80590,-0.062354019773199,60,legacy plug-in scoring; not common posterior predictive/model selection score
+A,M1_individual_constant,Last10_after_First20,Jeffreys Beta posterior-mean plug-in,-1581.38789254417,27641,-0.0572116744164165,60,legacy plug-in scoring; not common posterior predictive/model selection score
+A,M2_pump_index_logistic,Full30_in_sample,normal-prior MAP plug-in,-4022.31357431675,80590,-0.0499108273274196,60,legacy plug-in scoring; not common posterior predictive/model selection score
+A,M2_pump_index_logistic,Last10_after_First20,normal-prior MAP plug-in,-1769.43397818595,27641,-0.0640148322486867,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M0_random,Full30_in_sample,fixed P(pump)=0.5,-44959.6055726597,64863,-0.693147180559945,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M0_random,Last10_after_First20,fixed P(pump)=0.5,-15294.9856862358,22066,-0.693147180559945,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M1_individual_constant,Full30_in_sample,Jeffreys Beta posterior-mean plug-in,-5617.73947558089,64863,-0.0866093069327797,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M1_individual_constant,Last10_after_First20,Jeffreys Beta posterior-mean plug-in,-1828.30164667891,22066,-0.0828560521471452,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M2_pump_index_logistic,Full30_in_sample,normal-prior MAP plug-in,-4677.45643299853,64863,-0.0721128599201167,60,legacy plug-in scoring; not common posterior predictive/model selection score
+B,M2_pump_index_logistic,Last10_after_First20,normal-prior MAP plug-in,-1957.24794401339,22066,-0.0886997164875099,60,legacy plug-in scoring; not common posterior predictive/model selection score

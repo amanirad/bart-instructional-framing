@@ -1,0 +1,6 @@
+Outcome,SD of Δ,SE of Δ,Positive,Negative,Zero,Exact sign p
+Bursts per 30 balloons,5.122,0.661,45,12,3,1.31e−05
+Mean pumps per balloon,10.033,1.295,50,10,0,1.62e−07
+"Mean pumps, balloons 1–10",13.282,1.715,47,13,0,1.21e−05
+"Mean pumps, balloons 11–20",13.534,1.747,47,13,0,1.21e−05
+"Mean pumps, balloons 21–30",13.215,1.706,48,12,0,3.18e−06

@@ -4,29 +4,40 @@ Vahid Nejati and Jamal Amani Rad
 
 ## Overview
 
-This repository accompanies a study of instructional framing in the Balloon Analogue Risk Task (BART). The experiment compares reward-maximization and burst-minimization instructions in a paired design. The computational analyses compare random responding, constant and pump-index continuation policies, the hierarchical four-parameter model (Par4), and a hierarchical fixed-target model.
+This repository is intended to accompany the study of instructional framing in the Balloon Analogue Risk Task (BART). The experiment compares reward-maximization and burst-minimization instructions in a paired design. The computational analyses compare random responding, constant and pump-index continuation policies, the hierarchical four-parameter model (Par4), and a hierarchical fixed-target model.
 
-## Repository status
+## Repository structure
 
-This is an initial research repository under development. The first commit of the analysis materials contains independent conditional-likelihood code, baseline policies, a fixed-target Stan definition and lightweight tests. The full analysis archive, synthetic datasets, numerical results and publication figures will be added following verification. No participant-level experimental data are included at this stage.
+```
+data/             Synthetic generating parameters and trajectories
+src/              Model definitions and analysis kernels
+analyses/         Analysis descriptions and execution requirements
+results/          Numerical source tables and publication tables
+figures/          Publication figures cleared for candidate staging
+scripts/          Data and file-integrity verification
+tests/            Conditional likelihood checks
+environment/      Software versions
+provenance/       File inventory and checksums
+```
 
 ## Verification
 
-Install the verification dependencies in a separate Python environment, then run from the repository root:
+From the repository root, run:
 
 ```bash
-python -m pip install -r environment/requirements-verification.txt
+python scripts/verify_manifest.py
+python scripts/verify_synthetic_data.py
 python -m unittest discover -s tests -v
 ```
 
-The tests check the conditional choice likelihood, belief updating and the fixed-target limit. They do not fit models or reproduce archived posterior draws.
+The first two commands use the Python standard library. The analysis-kernel tests require NumPy, SciPy, pandas and statsmodels (see `environment/`). These commands do not fit models, modify data or reproduce posterior draws.
 
-## Data and code availability
+## Data and scope
 
-Access to anonymized participant-level data is subject to participant consent and ethical approval. The synthetic threshold distribution is an assumption of the simulation studies, not independent verification of the experimental task software.
+Each model's synthetic cohort contains 60 fixed generating vectors and ten independent realizations. The synthetic explosion thresholds are independent discrete uniform integers from 1 to 128; this is a simulation assumption, not independent verification of the experimental task software. Real participant-level data and posterior draws are excluded from this candidate. Access to anonymized participant-level data is subject to participant consent and ethical approval.
 
-Full30 scores are descriptive leave-in scores; First20/Last10 scores are conditional on observed feedback. The First20 Par4 fit for condition A did not pass the strict sampling diagnostic screen. The monetary comparison remains provisional.
+The numerical tables include archived aggregate outputs and the displayed values of the manuscript tables. The latter retain publication rounding and are not a substitute for full-precision analysis inputs. The First20 Par4 fit in condition A did not pass the strict sampling diagnostic screen; the corresponding held-out score is qualified. Nested-length recovery results with unsuccessful diagnostics remain exploratory. The monetary comparison remains provisional and is not included in this candidate. Model scores use voluntary choice opportunities; an explosion censors the unobserved stop decision. Full30 scores are descriptive leave-in scores and the First20/Last10 comparison is conditional on observed feedback.
 
-The official Par4 implementation is provided by hBayesDM 1.1.1 (Ahn, Haines & Zhang, 2017; DOI: 10.1162/CPSY_a_00002). The independent likelihood implementation here is not the original package source. The fixed-target Stan model is a custom reduced model with moment-calibrated, rather than exactly matched, priors.
+## Release status
 
-Licensing and access conditions will be finalized before public release.
+This is a staging candidate for author and rights review, not a complete executable reproduction or a published release. The original analysis kernels are included for conditional choice scoring, paired contrasts, crossover contrasts and Par4 predictive checks. Full execution scripts, fitted posterior inputs, figure-generation wrappers and their software provenance require portability and release review before inclusion. The original Par4 implementation is from hBayesDM 1.1.1 (Ahn, Haines & Zhang, 2017; DOI: 10.1162/CPSY_a_00002); the upstream licence and Stan include must accompany any redistribution. Licensing of author-created materials and data access will be finalized before release.

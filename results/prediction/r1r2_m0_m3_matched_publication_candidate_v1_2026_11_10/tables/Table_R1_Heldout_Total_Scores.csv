@@ -1,0 +1,11 @@
+condition,model,description,score_type,total_personwise_block_log_score,heldout_opportunities,n_people
+A,M0,M0 random responder (p=0.5),fixed_or_plug_in,-19159.28121785745,27641,60
+A,M1_group,"M1 constant pump propensity, condition pooled",fixed_or_plug_in,-1619.5061951432697,27641,60
+A,M1_person,"M1 constant pump propensity, individual smoothed",fixed_or_plug_in,-1581.3878925441675,27641,60
+A,M2_group,"M2 pump-index logistic, condition pooled",fixed_or_plug_in,-1509.1870959622727,27641,60
+A,Par4,"M3 Par4, hierarchical",posterior_integrated_EXPLORATORY_A,-1311.9947750902356,27641,60
+B,M0,M0 random responder (p=0.5),fixed_or_plug_in,-15294.985686235754,22066,60
+B,M1_group,"M1 constant pump propensity, condition pooled",fixed_or_plug_in,-1877.0617561367048,22066,60
+B,M1_person,"M1 constant pump propensity, individual smoothed",fixed_or_plug_in,-1828.301646678906,22066,60
+B,M2_group,"M2 pump-index logistic, condition pooled",fixed_or_plug_in,-1825.7363652573897,22066,60
+B,Par4,"M3 Par4, hierarchical",posterior_integrated_B,-1597.1508884696264,22066,60

@@ -1,0 +1,11 @@
+generator,fitted_cross_model,replicate,table,inside,outside,undefined,total
+M3,M4,1,Group_PPC,3,3,0,6
+M3,M4,1,Subject_PPC,120,0,0,120
+M3,M4,1,Balloon_PPC,58,2,0,60
+M3,M4,1,Period_Bins,6,0,0,6
+M3,M4,1,Level_PPC,11,0,0,11
+M4,M3,1,Group_PPC,6,0,0,6
+M4,M3,1,Subject_PPC,120,0,0,120
+M4,M3,1,Balloon_PPC,57,3,0,60
+M4,M3,1,Period_Bins,6,0,0,6
+M4,M3,1,Level_PPC,5,0,6,11

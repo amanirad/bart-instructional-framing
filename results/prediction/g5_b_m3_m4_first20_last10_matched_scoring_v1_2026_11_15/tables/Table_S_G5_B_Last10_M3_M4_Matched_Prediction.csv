@@ -1,0 +1,2 @@
+condition,n_B_people,n_train_balloons,n_test_balloons,test_choice_opportunities,M3_lpd,M4_lpd,delta_M3_minus_M4,delta_per_choice,M3_favoured,M4_favoured,mean_delta,median_delta,bootstrap_mean_delta_lower_95,bootstrap_mean_delta_upper_95
+B,60,1200,600,22066,-1597.1508884696264,-1603.118592246452,5.967703776825655,0.0002704479188265048,29,31,0.09946172961376092,-0.11284511075383019,-0.31500072083845143,0.5322805890202168

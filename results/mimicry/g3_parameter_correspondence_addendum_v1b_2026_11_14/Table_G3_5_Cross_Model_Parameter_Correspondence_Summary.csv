@@ -1,0 +1,5 @@
+comparison,n_subjects,pearson_r_descriptive,mean_signed_difference_fitted_minus_generator,mean_absolute_difference,root_mean_square_difference,true_in_cross_model_marginal_95_interval_count,note
+M4 generated: omega0 vs M3 initial-policy proxy,60,0.6205051840738912,-0.14708189802355157,0.21158133735067847,0.2713433179273821,56,Wrong-model posterior correspondence; NOT parameter recovery or predictive model selection
+M4 generated: tau vs M3 fitted tau,60,0.6955726295517843,-0.03403819386199261,0.0761013175744849,0.09879751918904899,60,Wrong-model posterior correspondence; NOT parameter recovery or predictive model selection
+M3 generated: initial-policy proxy vs M4 omega0,60,0.6166797805305378,-6.899436954375836,36.92507641183849,83.17549572486345,19,Wrong-model posterior correspondence; NOT parameter recovery or predictive model selection
+M3 generated: tau vs M4 fitted tau,60,0.7419498363934631,-0.04162910622554488,0.050208657489880355,0.06478680200714466,29,Wrong-model posterior correspondence; NOT parameter recovery or predictive model selection

@@ -1,0 +1,3 @@
+condition,n_participant_condition_blocks,n_balloons,n_conditional_choice_opportunities,M3_integrated_leave_in_block_score_sum,M4_integrated_leave_in_block_score_sum,M3_minus_M4_leave_in_score_sum,M3_minus_M4_score_per_opportunity,M3_better_blocks,M4_better_blocks,near_ties,median_person_block_delta,minimum_person_block_delta,maximum_person_block_delta,scoring_status
+A,60,1800,80590,-3772.103418210678,-4020.041248145164,247.937829934486,0.003076533440,52,8,0,3.261187471962,-2.753500503106,16.447345025529,DESCRIPTIVE_LEAVE_IN_NOT_COMPLEXITY_ADJUSTED
+B,60,1800,64863,-4489.028937408685,-4714.658143729145,225.629206320460,0.003478550272,53,7,0,2.905445329800,-0.959303624295,20.338401776591,DESCRIPTIVE_LEAVE_IN_NOT_COMPLEXITY_ADJUSTED

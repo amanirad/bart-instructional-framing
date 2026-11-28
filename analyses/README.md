@@ -1,0 +1,13 @@
+# Analysis guide
+
+| Analysis | Manuscript location | Numerical outputs | Current reproduction requirement |
+| --- | --- | --- | --- |
+| Paired behavior and session order | Table 1; Appendix A | `results/behavior/`, `results/session_order/` | Approved corrected trial data and participant/session linkage |
+| Model specification and fitting | Appendix B; Table 4 | `results/publication_tables/` | Verified hBayesDM 1.1.1 source and fitting environment; approved input data |
+| Full30 comparison and temporal prediction | Tables 2–3; Appendix C | `results/comparison/`, `results/prediction/` | Saved posterior draws and validated scoring wrappers |
+| Real posterior predictive checks | Appendix D | `results/posterior_predictive/` | Archived fits; conditional calibration and specified simulation environment |
+| Parameter recovery and sensitivity | Appendix E | `results/par4_recovery/`, `results/fixed_target_recovery/` | Archived simulation inputs, verified fitting scripts and posterior summaries |
+| Own-generator validation | Appendix F | `results/own_generator/` | Saved synthetic fits and predictive-check runner |
+| Cross-model mimicry | Appendix G | `results/mimicry/` | Saved synthetic cross-fits and predictive-check runner |
+
+The currently runnable checks are file integrity, synthetic dataset contracts, and the conditional likelihood and analysis-kernel unit tests. Full fitting and figure generation are not yet configured for portable execution. Do not substitute new fits or simulations for the archived numerical results without documenting the change.

@@ -1,0 +1,7 @@
+condition,changed_subject_count,score_window,model,scoring_estimator,correction_delta,source_change
+A,1,Full30_in_sample,M0_random,fixed P(pump)=0.5,6.23832462503947,"one balloon pump count 137 to 128, burst code unchanged"
+A,1,Full30_in_sample,M1_individual_constant,Jeffreys Beta posterior-mean plug-in,0.0303467550384582,"one balloon pump count 137 to 128, burst code unchanged"
+A,1,Full30_in_sample,M2_pump_index_logistic,normal-prior MAP plug-in,0.473346796936944,"one balloon pump count 137 to 128, burst code unchanged"
+A,1,Last10_after_First20,M0_random,fixed P(pump)=0.5,6.23832462503947,"one balloon pump count 137 to 128, burst code unchanged"
+A,1,Last10_after_First20,M1_individual_constant,Jeffreys Beta posterior-mean plug-in,0.04823397659435,"one balloon pump count 137 to 128, burst code unchanged"
+A,1,Last10_after_First20,M2_pump_index_logistic,normal-prior MAP plug-in,0.946275668479043,"one balloon pump count 137 to 128, burst code unchanged"

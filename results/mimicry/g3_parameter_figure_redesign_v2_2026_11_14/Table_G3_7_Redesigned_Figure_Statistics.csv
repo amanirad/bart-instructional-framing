@@ -1,0 +1,9 @@
+label,type,units,interval,within_interval,n,pearson_r,pearson_r_squared,bias,mae,rmse
+M4 generated: omega0 vs M3 initial-policy proxy,parameter correspondence,raw parameter units,95% posterior CrI,56,60,0.6205051840738912,0.3850266834625736,-0.14708189802355157,0.21158133735067847,0.2713433179273821
+M4 generated: tau vs M3 fitted tau,parameter correspondence,raw parameter units,95% posterior CrI,60,60,0.6955726295517843,0.48382128298158383,-0.03403819386199261,0.0761013175744849,0.09879751918904899
+M3 generated: initial-policy proxy vs M4 omega0,parameter correspondence,raw parameter units,95% posterior CrI,19,60,0.6166797805305378,0.3802939517151923,-6.899436954375836,36.92507641183849,83.17549572486345
+M3 generated: tau vs M4 fitted tau,parameter correspondence,raw parameter units,95% posterior CrI,29,60,0.7419498363934631,0.5504895597242867,-0.04162910622554488,0.050208657489880355,0.06478680200714466
+M3-generated/M4-fitted: mean_pumps,behavioural in-sample PPC,pumps per balloon,95% posterior predictive interval,60,60,0.9926320215451097,0.985318330196731,-1.5439952256944445,2.3614171006944438,3.503530280685809
+M3-generated/M4-fitted: total_bursts,behavioural in-sample PPC,burst balloons per 30,95% posterior predictive interval,60,60,0.9824701074490603,0.965247512030968,0.5040364583333333,1.305859375,1.7324228291757988
+M4-generated/M3-fitted: mean_pumps,behavioural in-sample PPC,pumps per balloon,95% posterior predictive interval,60,60,0.9660096642977797,0.933174671516709,-0.007280815972222247,0.15771050347222224,0.19576595725550497
+M4-generated/M3-fitted: total_bursts,behavioural in-sample PPC,burst balloons per 30,95% posterior predictive interval,60,60,0.1845736120120911,0.03406741825118994,-0.0619140625,0.6283203125,0.7331541478269843

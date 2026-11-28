@@ -1,0 +1,15 @@
+Condition,Policy and estimator,Total score,Decisions,Score per decision
+A,M0 random,−19159.281,27641,−0.69315
+A,M1 individual,−1581.388,27641,−0.05721
+A,M2 individual MAP,−1769.434,27641,−0.06401
+A,M1 pooled,−1619.506,27641,−0.05859
+A,M2 pooled ML,−1509.187,27641,−0.05460
+A,M3 integrated,−1311.995,27641,−0.04747
+A,M4 integrated,−1350.524,27641,−0.04886
+B,M0 random,−15294.986,22066,−0.69315
+B,M1 individual,−1828.302,22066,−0.08286
+B,M2 individual MAP,−1957.248,22066,−0.08870
+B,M1 pooled,−1877.062,22066,−0.08507
+B,M2 pooled ML,−1825.736,22066,−0.08274
+B,M3 integrated,−1597.151,22066,−0.07238
+B,M4 integrated,−1603.119,22066,−0.07265

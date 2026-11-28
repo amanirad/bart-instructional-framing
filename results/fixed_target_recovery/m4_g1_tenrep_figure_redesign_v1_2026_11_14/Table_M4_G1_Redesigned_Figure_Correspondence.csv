@@ -1,0 +1,3 @@
+parameter,n_subjects,pearson_r,pearson_r_squared,bias_estimated_minus_true,mae,rmse,plotted_statistic,error_bar
+omega0,60,0.8887571375741838,0.7898892495890567,0.009912470149238403,0.1503201996112534,0.18438229044152207,mean of ten posterior means per frozen subject,plus/minus one sample SD across ten trajectory-specific posterior means
+tau,60,0.9022241535244379,0.8140084232028884,0.004331897158132533,0.05485906481611933,0.0684365752626988,mean of ten posterior means per frozen subject,plus/minus one sample SD across ten trajectory-specific posterior means

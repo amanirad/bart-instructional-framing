@@ -1,0 +1,10 @@
+Outcome (A−B),Observed,PPC mean [95% PI],Within 95% PI
+"Mean pumps, all balloons",8.846,"7.214 [4.368, 10.239]",Yes
+Bursts per participant,3.267,"3.109 [2.400, 3.809]",Yes
+Adjusted pumps (cash-outs),11.853,"9.607 [6.279, 13.386]",Yes
+Balloons 1–10: mean pumps,8.727,"6.641 [3.117, 10.179]",Yes
+Balloons 11–20: mean pumps,8.390,"7.204 [3.631, 11.130]",Yes
+Balloons 21–30: mean pumps,9.422,"7.797 [3.972, 11.313]",Yes
+Balloons 1–10: bursts/person,0.783,"0.992 [0.583, 1.400]",Yes
+Balloons 11–20: bursts/person,1.183,"1.050 [0.550, 1.567]",Yes
+Balloons 21–30: bursts/person,1.300,"1.067 [0.541, 1.600]",Yes

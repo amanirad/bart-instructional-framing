@@ -1,0 +1,13 @@
+outcome,sequence_period_condition,n,mean,SD,median,min,max
+Burst count (out of 30),AB_P1_A,30,15.1,5.719597285075958,14.0,7.0,29.0
+Burst count (out of 30),AB_P2_B,30,10.933333333333334,5.3429510981087605,9.5,4.0,28.0
+Burst count (out of 30),BA_P1_B,30,10.666666666666666,4.4048040649471245,10.5,3.0,21.0
+Burst count (out of 30),BA_P2_A,30,13.033333333333333,5.209297611885445,12.0,5.0,23.0
+Burst count (out of 30),P1_pooled,60,12.883333333333333,5.532926606793026,12.0,3.0,29.0
+Burst count (out of 30),P2_pooled,60,11.983333333333333,5.337718888987421,10.0,4.0,28.0
+Recorded earnings (reported monetary units),AB_P1_A,30,36628.333333333336,10160.57019963,37300.0,6050.0,54850.0
+Recorded earnings (reported monetary units),AB_P2_B,30,37766.666666666664,9902.083839668097,38000.0,10500.0,56350.0
+Recorded earnings (reported monetary units),BA_P1_B,30,33818.333333333336,9671.62115403237,33725.0,17300.0,50800.0
+Recorded earnings (reported monetary units),BA_P2_A,30,42568.333333333336,11083.145664300004,38500.0,27250.0,70550.0
+Recorded earnings (reported monetary units),P1_pooled,60,35223.333333333336,9936.226591118808,35000.0,6050.0,54850.0
+Recorded earnings (reported monetary units),P2_pooled,60,40167.5,10697.35760577175,38275.0,10500.0,70550.0
