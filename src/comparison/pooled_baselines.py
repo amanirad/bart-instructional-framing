@@ -19,6 +19,19 @@ X = (np.arange(1, P_MAX + 1, dtype=float) - 64.5) / 64.0
 CORRECTED_SHA = 'aa3d9ebe57c1b7c93a121d0fa96c3084e43e16a3ea4c25d12bd9a480f7d1e1ba'
 
 
+EMPIRICAL_SHA = '1526054f4d86a92db5b6f05289189a3040c8feb40a71028076b51f003e2adeba'
+
+
+def verified_trial_hash(path: Path) -> str:
+    """Accept the archived input or its verified five-field publication projection."""
+    if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= 5_000_000:
+        raise ValueError('Invalid trial input')
+    digest = sha256(path)
+    if digest not in (CORRECTED_SHA, EMPIRICAL_SHA):
+        raise ValueError('Trial input differs from the verified study data')
+    return digest
+
+
 STAN_SHA = 'c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447'
 
 
@@ -37,7 +50,7 @@ def pinned(path: Path, expected: str, cap: int = 200_000_000) -> None:
 
 
 def load_observations(path: Path) -> dict:
-    pinned(path, CORRECTED_SHA, 5_000_000)
+    verified_trial_hash(path)
     arr = {c: {'pumps': np.full((N_PEOPLE, N_BALLOONS), -1, dtype=np.int16),
                'burst': np.full((N_PEOPLE, N_BALLOONS), -1, dtype=np.int8)}
            for c in ('A', 'B')}

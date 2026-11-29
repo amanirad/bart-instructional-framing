@@ -1,0 +1,6 @@
+path,sha256,records,description
+data/empirical/trials.csv,1526054f4d86a92db5b6f05289189a3040c8feb40a71028076b51f003e2adeba,3600,Five scientific fields in archived trial order
+data/empirical/condition_A.csv,0d7c5ea5780166fd6de7ee355fea8cfb94c5035eef71e1d7c0b0d8afd58e9b98,1800,Exact archived model input
+data/empirical/condition_B.csv,fddc8117a86caeb54f178dead5b5ffd8c5f1c1f794b69bed49ae2cfc733ef33a,1800,Exact archived model input
+data/empirical/session_order.csv,fbaa6074ac8f58a19caf4dd4308ede71d891f50874c3e81b80d7b03de6605e01,60,Original sequence codes and outcome counts; readable sequence derived from code
+data/empirical/earnings.csv,0c9244e3ee3aa9e5a7f3901c2d938b406290e9685c268ca3d8051a9dc3ec3ebd,60,Original recorded condition totals in rials

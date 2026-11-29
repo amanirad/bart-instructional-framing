@@ -1,13 +1,13 @@
 section,reviewer,analysis,code,verification,remaining_input_or_work
-A,R4,Paired behavior,src/behavioral/session_data.py;src/behavioral/paired.py,Source transferred; real replay unverified,Corrected trials and pairing verification
-A,R4,Period and sequence,src/behavioral/session_order.py;src/behavioral/crossover.py,Source transferred; real replay unverified,Original workbook and sequence confirmation
-A,R6,Earnings,src/behavioral/session_order.py,Recorded workbook procedure only,Payout and income reconciliation
+A,R4,Paired behavior,src/behavioral/session_data.py;src/behavioral/paired.py,Main paired contrasts verified from trial data,Independent participant identity verification not established
+A,R4,Period and sequence,src/behavioral/session_order.py;src/behavioral/crossover.py,Main crossover contrasts verified from released records,Original assignment mechanism not independently verified
+A,R6,Earnings,src/behavioral/session_order.py,Recorded earnings contrasts verified,Original trial-level payout rule not independently verified
 B,R1-R3,Model fitting,src/fitting/par4.py;src/fitting/fixed_target.py;src/models/hbayesdm;src/models/fixed_target.stan,Original models and fitting routines preserved; no new MCMC,Historical posterior inputs and environment; final group parameter contrast source
-C,R1-R2,Individual baselines,src/comparison/individual_baselines.py;src/models/baselines.py,Synthetic fixture tests; real replay unverified,Original A and B trial inputs
-C,R1-R2,Pooled baselines,src/comparison/pooled_baselines.py,Synthetic likelihood contract; real replay unverified,Corrected trials and Full30 Par4 posterior
+C,R1-R2,Individual baselines,src/comparison/individual_baselines.py;src/models/baselines.py,Synthetic fixture tests; real replay unverified,A and B trial inputs included; full replay unverified
+C,R1-R2,Pooled baselines,src/comparison/pooled_baselines.py,Synthetic likelihood contract; real replay unverified,Trial data included; Full30 Par4 posterior required
 C,R1-R3,Full30 leave-in comparison,src/comparison/full_session.py,Integration fixture; real replay unverified,Named chain arrays and baseline files
 C,R1-R2,Matched temporal comparison,src/comparison/matched_temporal.py;src/prediction,Conditional scoring tests; real replay unverified,Original training fits and linked scores
-D,R1,Real predictive checks,src/posterior_predictive/real_data.py;src/posterior_predictive/archives.py,Source transferred; no new simulation,Corrected trials and permuted posterior
+D,R1,Real predictive checks,src/posterior_predictive/real_data.py;src/posterior_predictive/archives.py,Source transferred; no new simulation,Trial data included; permuted posterior required
 E,R3,Par4 recovery,src/recovery/par4_summary.py;src/recovery/archive_summary.py,36 aggregate rows verified,Original accepted posterior and fit reports
 E,R3,M4 recovery,src/recovery/fixed_target_summary.py,Source transferred; complete saved-draw driver unverified,Original draw files and diagnostic mapping
 E,R3,Nested lengths,src/recovery/archive_summary.py;provenance/nested_fit_settings.csv,Nine diagnostic audit rows checked,Exact original nested inputs and runner; n60 report missing

@@ -1,9 +1,11 @@
 """Load the checksum-pinned original two-sequence workbook.
 
-The workbook is not distributed here. Its order code 1=AB, 2=BA was
-established by the collaborator; it is not inferred from the file itself.
+The numerical values are also distributed as two CSV files. The order
+code 1=AB, 2=BA was established by the collaborator; it is not inferred
+from the workbook itself.
 """
 from pathlib import Path
+import csv
 import hashlib
 import numpy as np
 from src.behavioral.crossover import contrast, sensitivity
@@ -49,8 +51,58 @@ def load_data(src):
     return data
 
 
+def load_release_data(session_path, earnings_path):
+    """Recover the eight workbook fields from the released numeric tables.
+
+    Both files retain the original study index. Verify the full order and
+    monetary constraints before applying the unchanged crossover contrasts.
+    """
+    def read_rows(path, fields):
+        with Path(path).open(newline='', encoding='utf-8') as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames != fields:
+                raise ValueError('Unexpected participant table columns')
+            rows = list(reader)
+        if len(rows) != 60 or any(None in row or None in row.values() for row in rows):
+            raise ValueError('Expected 60 complete participant records')
+        return rows
+
+    def numbers(rows, key):
+        values = [row[key] for row in rows]
+        if any(not v.isascii() or not v.isdigit() for v in values):
+            raise ValueError(f'Expected nonnegative integer values: {key}')
+        return np.array([int(v) for v in values], dtype=float)
+
+    sessions = read_rows(session_path, ['participant_id', 'sequence_code', 'sequence',
+                         'bursts_A', 'cashouts_A', 'bursts_B', 'cashouts_B'])
+    earnings = read_rows(earnings_path, ['participant_id', 'earnings_A', 'earnings_B'])
+    ids = np.arange(1, 61)
+    if not np.array_equal(numbers(sessions, 'participant_id'), ids) or not np.array_equal(numbers(earnings, 'participant_id'), ids):
+        raise ValueError('Participant indices must be 1–60 in the same order')
+    order = numbers(sessions, 'sequence_code')
+    if not np.array_equal(np.sort(order), np.r_[np.ones(30), np.full(30, 2)]):
+        raise ValueError('Expected 30 AB and 30 BA sequences')
+    if any(r['sequence'] != ('AB' if q == 1 else 'BA') for r, q in zip(sessions, order)):
+        raise ValueError('Sequence label and code disagree')
+    data = {'ID': ids.astype(float), 'VAR00002': order,
+            'EXPA': numbers(sessions, 'bursts_A'), 'EXPB': numbers(sessions, 'bursts_B'),
+            'SUCA': numbers(sessions, 'cashouts_A'), 'sucB': numbers(sessions, 'cashouts_B'),
+            'EARNA': numbers(earnings, 'earnings_A'), 'EARNB': numbers(earnings, 'earnings_B')}
+    for burst, cashout in [('EXPA', 'SUCA'), ('EXPB', 'sucB')]:
+        if not np.array_equal(data[burst] + data[cashout], np.full(60, 30)):
+            raise ValueError('Burst and cash-out counts must sum to 30')
+    for key in ('EARNA', 'EARNB'):
+        if not np.isfinite(data[key]).all() or np.any(data[key] % 50 != 0):
+            raise ValueError('Unexpected recorded earnings')
+    return data
+
+
 def analyse(src, include_sensitivity=False):
-    data = load_data(src)
+    return analyse_data(load_data(src), include_sensitivity)
+
+
+def analyse_data(data, include_sensitivity=False):
+    """Calculate the original contrasts for validated participant records."""
     order = data['VAR00002'].astype(int)
     out = {}
     for name, a, b in (('bursts',data['EXPA'],data['EXPB']),('recorded_earnings',data['EARNA'],data['EARNB'])):

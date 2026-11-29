@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import pandas as pd
 from src.fitting.inputs import expected_input, checked_output
-from src.comparison.pooled_baselines import CORRECTED_SHA, load_observations
+from src.comparison.pooled_baselines import verified_trial_hash, load_observations
 from src.posterior_predictive.archives import permuted_par4, unpermuted
 from src.posterior_predictive.synthetic_summary import validate_balloon_rows
 
@@ -19,7 +19,7 @@ from src.posterior_predictive.synthetic_summary import validate_balloon_rows
 # the exact saved file, not just its filename or the number of posterior draws.
 REQUIRED = {
     'behavior': ('trials',),
-    'session_order': ('workbook',),
+    'session_order': ('session_order', 'earnings'),
     'individual_baselines': ('A_data','B_data'),
     'pooled_baselines': ('trials','M3_A','M3_B'),
     'full_session': ('A_data','B_data','M3_A_draws','M3_B_draws','M4_A_draws','M4_B_draws',
@@ -37,7 +37,9 @@ REQUIRED = {
 
 def checked_receipt(path, analysis):
     receipt = json.loads(path.read_text())
-    if receipt.get('analysis') != analysis or set(receipt.get('inputs',{})) != set(REQUIRED[analysis]):
+    inputs = set(receipt.get('inputs', {}))
+    accepted = inputs == set(REQUIRED[analysis]) or (analysis == 'session_order' and inputs == {'workbook'})
+    if receipt.get('analysis') != analysis or not accepted:
         raise ValueError('Receipt analysis or required inputs differ')
     paths = {}
     for name, item in receipt['inputs'].items():
@@ -70,13 +72,16 @@ def compute(analysis, receipt, paths):
     """Dispatch to the original numerical routines; return named output tables."""
     if analysis == 'behavior':
         from src.behavioral.session_data import load_trial_csv, compute as paired, METRICS
-        expected_input(paths['trials'],CORRECTED_SHA)
+        verified_trial_hash(paths['trials'])
         obs,_ = load_trial_csv(paths['trials'].read_bytes(),source_label='corrected trials')
         summary, _ = paired(obs)
         return {'paired_behavioral_contrasts':pd.DataFrame([dict(metric_key=k,measure=label,**summary[k]) for k,label in METRICS])}
     if analysis == 'session_order':
-        from src.behavioral.session_order import analyse
-        return {'session_order':analyse(paths['workbook'], include_sensitivity=receipt.get('include_sensitivity',False))}
+        from src.behavioral.session_order import analyse, analyse_data, load_release_data
+        sensitivity = receipt.get('include_sensitivity', False)
+        if 'workbook' in paths:
+            return {'session_order': analyse(paths['workbook'], sensitivity)}
+        return {'session_order': analyse_data(load_release_data(paths['session_order'], paths['earnings']), sensitivity)}
     if analysis in ('individual_baselines','full_session'):
         from src.comparison.full_session import A_HASH, B_HASH, assemble
         expected_input(paths['A_data'],A_HASH)
@@ -94,6 +99,7 @@ def compute(analysis, receipt, paths):
             from src.comparison.pooled_baselines import analyse
             means = {c:{k:x.mean(axis=0) for k,x in posterior[c].items()} for c in 'AB'}
             report, _, heldout, optimizer = analyse(obs,means)
+            report['real_data_sha256'] = verified_trial_hash(paths['trials'])
             return {'pooled_baseline_report':report,'heldout_baseline_scores':pd.DataFrame(heldout),
                     'optimizer_diagnostics':pd.DataFrame(optimizer)}
         from src.posterior_predictive.real_data import run_ppc

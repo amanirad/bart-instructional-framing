@@ -1,0 +1,2 @@
+n_paired,A_mean,A_between_person_sd,B_mean,B_between_person_sd,mean_paired_A_minus_B,sd_paired_difference,standard_error,ci95_low,ci95_high,t_df,t_statistic,p_two_sided_t,cohen_dz,positive_differences,negative_differences,zero_differences,p_two_sided_exact_sign
+60,39598.333333333336,10958.612303381264,35792.5,9906.336035289121,3805.8333333333335,13553.350613523851,1749.7300403829317,304.63160962489474,7307.035057041772,59,2.1750974410317716,0.033642589232817405,0.28080387218314734,38,22,0,0.051893895928921435
