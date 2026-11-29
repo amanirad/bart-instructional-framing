@@ -9,7 +9,7 @@ def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def load_trials(path, n_balloons=30):
+def load_trials(path, n_balloons=30, *, subject_ids=None):
     """Load processed data; explosion=1 is a burst, 0 is a cashout.
 
     Row order within each subject is the chronological order. The caller
@@ -30,8 +30,9 @@ def load_trials(path, n_balloons=30):
     if np.any((e == 1) & (p == 0)) or np.any((e == 0) & (p == 128)):
         raise ValueError('Invalid processed choice path')
     ids = np.sort(frame.subjID.unique())
-    if not np.array_equal(ids, np.arange(1,61)):
-        raise ValueError('Require 60 subjects indexed 1..60')
+    expected = np.arange(1,61) if subject_ids is None else np.asarray(subject_ids)
+    if expected.shape != (60,) or len(np.unique(expected)) != 60 or not np.array_equal(ids, expected):
+        raise ValueError('Subject IDs differ from the declared ordered cohort')
     groups = [frame.loc[frame.subjID == sid, ['pumps','explosion']].to_numpy() for sid in ids]
     if any(g.shape != (n_balloons,2) for g in groups):
         raise ValueError(f'Require {n_balloons} ordered balloons per subject')

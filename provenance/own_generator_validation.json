@@ -1,0 +1,18 @@
+{
+  "descriptive_results": {
+    "M3": {
+      "bursts_outside_95": 0,
+      "mean_observed_minus_predicted_bursts": -2.851171875,
+      "mean_observed_minus_predicted_pumps": 0.11745659722222399,
+      "mean_pumps_outside_95": 3
+    },
+    "M4": {
+      "bursts_outside_95": 0,
+      "mean_observed_minus_predicted_bursts": 0.697265625,
+      "mean_observed_minus_predicted_pumps": -0.00032769097222220547,
+      "mean_pumps_outside_95": 0
+    }
+  },
+  "source_sha256": "09fe4ed2aeac0cdef3ad154ff7b3f9beaec8cb5c62a0373b7fd138bd5ac9cd61",
+  "scope": "Archived independent validation of the synthetic own-generator paths; not a new simulation."
+}

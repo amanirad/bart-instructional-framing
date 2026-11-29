@@ -29,7 +29,9 @@ def main():
     args = parser.parse_args()
     row = settings(args.analysis)
     n_balloons = 20 if 'First20' in args.analysis else 30
-    data = stan_data(args.trials, n_balloons)
+    condition_b = args.analysis.endswith(" B")
+    # Preserve the original B indices. This check does not establish cross-session linkage.
+    data = stan_data(args.trials, n_balloons, subject_ids=range(61,121) if condition_b else range(1,61))
     expected_input(args.trials, args.input_sha256)
     out = checked_output(args.output, ROOT)
     print(json.dumps(dict(settings=row, input_sha256=args.input_sha256, N=data['N'], T=data['T']), indent=2))

@@ -16,7 +16,7 @@ We examined how instructions to maximize earnings or minimize balloon bursts cha
 | `results/` | Numerical results and all 41 manuscript and supplementary tables |
 | `figures/publication/Main/` | Figures 1–3 |
 | `figures/publication/Supplementary_Materials/` | Figures A1, C1, D1, E1–E12, F1–F4 and G1–G6 |
-| `scripts/` | Data checks, figure generation and conditional prediction |
+| `scripts/` | Data checks, figure generation, saved-input analyses and conditional prediction |
 | `tests/` | Numerical and input-validation tests |
 | `environment/` | Software versions |
 | `provenance/` | File checksums and source information |
@@ -35,6 +35,7 @@ Install the verification dependencies in a separate Python environment. Run the 
 python -m pip install -r environment/requirements-verification.txt
 python scripts/verify_manifest.py
 python scripts/verify_synthetic_data.py
+python scripts/verify_saved_results.py
 python -m unittest discover -s tests -v
 python scripts/rebuild_figures.py --output outputs/figure_rebuild
 ```
@@ -45,4 +46,4 @@ Full-session scores are descriptive leave-in scores. Prediction on balloons 21�
 
 ## Reproduction and access
 
-The verification and plotting commands do not fit models or regenerate posterior draws. The archived Par4 Stan source, Python wrapper and preprocessor from hBayesDM 1.1.1 are included with the upstream licence and Stan include. Our fixed-target Stan model is included separately. See [model fitting](analyses/model_fitting.md) and [recovery and predictive checks](analyses/recovery_and_predictive_checks.md) for the fitting routines, posterior formats, simulations and documented limitations. We transferred the selected analysis routines without running new fits or simulations. End-to-end numerical replay and the remaining figure and table generators require further verification. Code licensing and participant-data access must be resolved before public release.
+The verification and plotting commands do not fit models or regenerate posterior draws. The saved-result checks reproduce selected recovery, local-information and synthetic predictive summaries from the included numerical inputs. See [saved-input analysis](analyses/saved_input_analysis.md) for the thirteen analysis workflows, the required original posterior files and their verification status. The archived Par4 Stan source, Python wrapper and preprocessor from hBayesDM 1.1.1 are included with the upstream licence and Stan include. Our fixed-target Stan model is included separately. See [model fitting](analyses/model_fitting.md) and [recovery and predictive checks](analyses/recovery_and_predictive_checks.md) for the fitting routines, posterior formats, simulations and documented limitations. We transferred the selected analysis routines without running new fits or simulations. The workflows requiring the original fits and experimental data, the nested fitting runner, and the remaining figure and table generators require further verification. Code licensing and participant-data access must be resolved before public release.
