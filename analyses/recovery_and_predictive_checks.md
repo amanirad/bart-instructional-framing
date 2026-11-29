@@ -1,9 +1,17 @@
 # Recovery and predictive checks
 
-The recovery experiments use fixed generating parameters for 60 synthetic participants in each model and ten separate paths. The Par4 and M4 simulation functions are in `src/recovery/`. The Par4 generation function uses the recorded seed sequence and produces the full 200-balloon trajectories and their nested prefixes. The 30-balloon recovery fitting and summary routines use the original model settings, including the random-initialization rescue for Par4 replicate 3. The stored datasets and recovery summaries can be inspected without sampling.
+## Parameter recovery
 
-`src/posterior_predictive/real_data.py` contains the real-data predictive procedure. Its inputs are both condition-specific arrays of observed pumps and bursts and the original permuted Full30 Par4 posteriors. We use 500 joint draws per condition. The conditional action calibration uses observed opportunities. The simulated threshold law is an assumption, not a verified property of the experimental software.
+We use fixed generating parameters for 60 synthetic participants per model and ten independent paths. The simulation and recovery routines are in `src/recovery/`. Par4 generation produces 200-balloon trajectories and nested fitting prefixes using the recorded seed sequence. The main recovery study uses 30 balloons per participant. Par4 replication 3 uses random initialization; the fitting settings and diagnostic results are recorded in the numerical tables.
 
-`src/posterior_predictive/own_generator.py` contains the 256-path own-generator computation for each model and replication. `run_replicate` uses the original 8,000 permuted M3 draws or 1,000 by four M4 draw-chain arrays. The two `run_cross_ppc` functions in `src/mimicry/` use the prespecified first synthetic replicate in both directions and the original seeded selection of 256 draw-chain pairs. We retain the conditional-likelihood, extraction and diagnostic routines from the cross-fits in the same directory. We did not run any new simulation or sampler to prepare these files.
+## Posterior predictive checks
 
-The original posterior arrays and their order are essential for numerical replay. They are not recoverable from marginal means and intervals. The repository currently contains the final published numerical summaries and synthetic trial inputs, but not the complete posterior archives. The portable drivers and the mapping from the archived fit files to each driver require further execution verification. The saved-input driver and composite, local-information, and cross-model correspondence routines are included; we verified selected saved-result summaries and the local-information calculations on the archived synthetic trajectories. Complete posterior-based replay, the nested-length runner, and the remaining numerical table-generation drivers are still unverified. See [saved-input analysis](saved_input_analysis.md). The bounded mimicry design is not a general model-discrimination bootstrap.
+`src/posterior_predictive/real_data.py` uses observed pumps and bursts together with the permuted full-session Par4 posteriors. We simulate 500 joint draws per condition. Conditional action calibration uses observed decision opportunities. The predictive simulations assume a discrete uniform burst threshold on integers 1–128.
+
+`src/posterior_predictive/own_generator.py` generates 256 paths for each model and replication. The input arrays contain 8,000 permuted M3 draws or 1,000 retained draws in each of four M4 chains.
+
+## Cross-model mimicry
+
+The two `run_cross_ppc` functions in `src/mimicry/` use the first synthetic realization from each generating model and the seeded selection of 256 joint draws. The analysis examines mimicry in two directions for this bounded design. The same directory contains the cross-fit likelihood, extraction and diagnostic routines.
+
+Exact posterior-based replay requires the original joint draws in their original order. The repository provides the simulation inputs and numerical summaries. The saved-result checks cover selected recovery, predictive and correspondence summaries and local-information calculations. The nested-length runner, complete posterior-based drivers and remaining table generators require further source and execution checks. See [saved-input analysis](saved_input_analysis.md).

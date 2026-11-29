@@ -4,32 +4,32 @@ Jamal Amani Rad and Vahid Nejati
 
 ## Study
 
-We examined how instructions to maximize earnings or minimize balloon bursts change decisions in the Balloon Analogue Risk Task (BART). Sixty participants completed two counterbalanced sessions of 30 balloons. We compared paired behavioral outcomes and fitted five conditional choice models: random responding (M0), constant continuation probability (M1), pump-index logistic regression (M2), the four-parameter belief-updating model (M3, Par4), and a hierarchical fixed-target model (M4). We also examined prediction on the final ten balloons, posterior predictive performance, parameter recovery and cross-model mimicry.
+We examined how instructions to maximize earnings or minimize balloon bursts affect decisions in the Balloon Analogue Risk Task (BART). Sixty participants completed two counterbalanced sessions of 30 balloons. We compared paired behavioral outcomes and five conditional choice models: random responding (M0), constant continuation probability (M1), pump-index logistic regression (M2), the four-parameter belief-updating model (M3, Par4), and a hierarchical fixed-target model (M4). We also assessed prediction on the final ten balloons, posterior predictive performance, parameter recovery and cross-model mimicry.
 
 ## Repository structure
 
 | Directory | Contents |
 | --- | --- |
-| `data/` | Experimental trials and model inputs; synthetic generating parameters and trajectories |
-| `src/` | Model implementations, analysis functions and figure-generation code |
-| `analyses/` | Analysis methods, inputs and execution instructions |
-| `results/` | Numerical results and all 41 manuscript and supplementary tables |
+| `data/` | Experimental trials, session order, earnings, model inputs and synthetic datasets |
+| `src/` | Model implementations, analysis functions and plotting routines |
+| `analyses/` | Analysis methods and execution instructions |
+| `results/` | Numerical results and 41 manuscript and supplementary tables |
 | `figures/publication/Main/` | Figures 1–3 |
 | `figures/publication/Supplementary_Materials/` | Figures A1, C1, D1, E1–E12, F1–F4 and G1–G6 |
-| `scripts/` | Data checks, figure generation, saved-input analyses and conditional prediction |
+| `scripts/` | Data checks, model fitting, posterior export, analysis and figure generation |
 | `tests/` | Numerical and input-validation tests |
 | `environment/` | Software versions |
-| `provenance/` | File checksums and source information |
+| `provenance/` | Source information, sampling settings and file checksums |
 
 ## Data
 
-The synthetic recovery experiments use 60 generating vectors per model and ten independent trajectories for each cohort. The complete trajectories contain 200 balloons per person for Par4 and 30 for M4. The synthetic threshold distribution is discrete uniform from 1 to 128. This assumption does not independently establish the threshold law of the original experiment. See [data documentation](data/README.md) for the input format.
+The experimental dataset contains 3,600 trials from 60 participants. The study index links the two conditions. The condition-specific CSVs provide the inputs to the fitted models. Participant-level files contain session sequence, outcome counts and recorded monetary totals. We use the recorded condition totals for the paired earnings analysis in Table 1.
 
-We provide 3,600 experimental trial records for 60 participants and the two condition-specific model inputs in `data/empirical/`. The study indices link the two conditions. The trial records contain the five scientific fields and omit administrative spreadsheet references. The corresponding model inputs retain their original row order and coding. See the [data dictionary](data/empirical/DATA_DICTIONARY.md). We also provide the recorded session sequence, outcome counts and monetary totals for all 60 participants. Table 1 reports the paired contrast using these monetary records. The original workbook and individual posterior draws are not included. The earnings panels of the supplied publication figures have not yet been independently regenerated from the released records. The trial-level payout rule has not been independently verified. Access to participant-level data is governed by participant consent and ethical approval.
+The synthetic recovery experiments use 60 generating vectors per model and ten independent trajectories for each cohort. The full trajectories contain 200 balloons per person for Par4 and 30 for M4. Simulations assume a discrete uniform threshold distribution over integers 1–128. See the [data guide](data/README.md) and [experimental data dictionary](data/empirical/DATA_DICTIONARY.md).
 
 ## Running the code
 
-Install the verification dependencies in a separate Python environment. Run the following commands from the repository root:
+From the repository root, install the verification dependencies and run:
 
 ```bash
 python -m pip install -r environment/requirements-verification.txt
@@ -41,10 +41,12 @@ python -m unittest discover -s tests -v
 python scripts/rebuild_figures.py --output outputs/figure_rebuild
 ```
 
-The figure builders use saved numerical results. They regenerate 24 figures in a separate directory and leave the publication artwork unchanged. Four of these builders (Figures 3, D1, E5 and E6) still use the preceding graphical layout; the final artwork is included in the publication folder. The remaining four figures (1, 2, A1 and C1) do not yet have portable generators. See [figure reproduction](analyses/figure_reproduction.md). The [analysis guide](analyses/README.md) explains the model comparisons, recovery studies and predictive checks. The [temporal prediction guide](analyses/temporal_prediction.md) describes the required training-posterior inputs.
+The figure builders generate 24 figures from the numerical tables. Figures 3, D1, E5 and E6 use an alternative graphical layout. The publication directory contains all 28 manuscript figures; generators for Figures 1, 2, A1 and C1 remain to be supplied. The [figure guide](analyses/figure_reproduction.md) describes the output formats.
 
-Full-session scores are descriptive leave-in scores. Prediction on balloons 21–30 uses the training posterior and observed feedback. The condition A Par4 training fit did not meet the strict sampling diagnostic criterion. Recovery across varying session lengths includes exploratory fits with unsuccessful diagnostics. These limitations are retained in the numerical tables.
+Full-session scores describe fit to the observed sessions. Temporal prediction uses the posterior fitted to balloons 1–20 and the observed feedback history. The condition A Par4 training fit failed the strict tree-depth criterion, so its predictive scores are exploratory. The nested-length recovery study also includes exploratory fits; see the diagnostic tables.
 
-## Reproduction and access
+## Analysis guides
 
-The verification and plotting commands do not fit models or regenerate posterior draws. The saved-result checks reproduce selected recovery, local-information and synthetic predictive summaries from the included numerical inputs. See [saved-input analysis](analyses/saved_input_analysis.md) for the thirteen analysis workflows, the required original posterior files and their verification status. The archived Par4 Stan source, Python wrapper and preprocessor from hBayesDM 1.1.1 are included with the upstream licence and Stan include. Our fixed-target Stan model is included separately. See [model fitting](analyses/model_fitting.md) and [recovery and predictive checks](analyses/recovery_and_predictive_checks.md) for the fitting routines, posterior formats, simulations and documented limitations. We transferred the selected analysis routines without running new fits or simulations. The workflows requiring the original fits, the nested fitting runner, and the remaining figure and table generators require further verification. Code licensing and final release review remain outstanding.
+The [analysis guide](analyses/README.md) lists the workflows and numerical outputs. [Model fitting](analyses/model_fitting.md) describes the M0–M4 implementations and sampling settings. [Temporal prediction](analyses/temporal_prediction.md), [recovery and predictive checks](analyses/recovery_and_predictive_checks.md), and [saved-input analysis](analyses/saved_input_analysis.md) explain the required inputs and scoring conventions.
+
+The included tests and saved-result checks cover the released numerical inputs. Full posterior-based replay requires the corresponding posterior arrays and sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.

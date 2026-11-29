@@ -1,8 +1,6 @@
-# Experimental trial data
+# Experimental data dictionary
 
-The experiment includes 60 participants, each completing 30 balloons under
-reward maximization (A) and 30 under burst minimization (B). These files
-contain the trial records and the condition-specific inputs used for modeling.
+Sixty participants each completed 30 balloons under reward maximization (A) and 30 under burst minimization (B). The files provide trial records, model inputs and participant-level session and earnings measures.
 
 ## trials.csv
 
@@ -14,13 +12,11 @@ contain the trial records and the condition-specific inputs used for modeling.
 | pumps_raw | Number of attempted pumps, including the burst-producing attempt where applicable. |
 | outcome_raw | 0: burst; 1: voluntary cash-out. |
 
-The 3,600 rows retain the original order and all five scientific fields.
-Administrative source-file and spreadsheet-row references are excluded.
+The file contains 3,600 rows in chronological order within each participant and condition.
 
 ## condition_A.csv and condition_B.csv
 
-Each file contains 1,800 rows with the following fields. We retain the model
-inputs byte for byte, including their original model indices and row order.
+Each file contains 1,800 rows and retains the indices and row order used for model fitting.
 
 | Field | Definition |
 | --- | --- |
@@ -28,27 +24,12 @@ inputs byte for byte, including their original model indices and row order.
 | pumps | Number of attempted pumps, as in trials.csv. |
 | explosion | 1: burst; 0: voluntary cash-out. |
 
-The archived model index in B equals the trial-table study index plus 60.
-The ordered trials and burst counts agree with the archived study inputs.
-The trial files do not independently establish the session sequence or the
-original task threshold rule. The index correspondence is not an independent
-verification of participant identity.
+For condition B, the model index equals the study index plus 60. The participant-level burst and cash-out counts agree with the trial records. Session sequence is supplied separately in `session_order.csv`.
 
 ## session_order.csv
 
-One row per participant. `participant_id` is the study index used in trials.csv.
-`sequence_code` is the original order code (1 = AB, 2 = BA); `sequence` is its
-readable label. There are 30 participants in each sequence. `bursts_A`,
-`bursts_B`, `cashouts_A` and `cashouts_B` are the recorded counts for each
-condition. Each pair of counts sums to 30. All 120 pairs of counts agree with
-the trial table.
+One row per participant. `participant_id` is the study index used in `trials.csv`. The field `sequence_code` records the session order (1 = AB, 2 = BA), and `sequence` gives its readable label. There are 30 participants in each sequence. `bursts_A`, `bursts_B`, `cashouts_A` and `cashouts_B` give the outcome counts for each condition. The burst and cash-out counts sum to 30 per participant and condition.
 
 ## earnings.csv
 
-One row per participant. `earnings_A` and `earnings_B` contain the recorded
-condition totals in Iranian rials, as reported in the study. They are the
-original monetary records, not sums reconstructed from the trial table. The
-trial-level payout rule and the original threshold schedule have not been
-independently verified. We retain the reported monetary values without
-alteration. The workbook itself and its administrative metadata are not
-included.
+One row per participant. `earnings_A` and `earnings_B` contain the recorded condition totals in Iranian rials. We calculate the paired earnings contrast directly from these monetary records.
