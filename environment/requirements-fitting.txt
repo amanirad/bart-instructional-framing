@@ -1,0 +1,4 @@
+# Core sampler versions recorded for the archived Python fitting work.
+# Use Python 3.8 and a compatible C++ toolchain. This is not a lockfile.
+hbayesdm==1.1.1
+pystan==2.19.1.1

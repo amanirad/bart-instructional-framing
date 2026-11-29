@@ -1,0 +1,30 @@
+path,component,source_sha256,changes
+src/models/hbayesdm/stan_files/bart_par4.stan,hBayesDM 1.1.1 installed source,c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447,Exact source bytes.
+src/models/hbayesdm/python/_bart_par4.py,hBayesDM 1.1.1 installed source,20daa3c7279b3e83f8e3c8d072da0a3327af4bd69a026322414949e62102c7c7,Exact source bytes.
+src/models/hbayesdm/python/preprocess_funcs.py,hBayesDM 1.1.1 installed source,e2a96dce4782bf8e62845d1bd2997f70f64b2d96118cef55b1449f1fe5cabd91,Exact source bytes.
+src/models/hbayesdm/stan_files/pre/license.stan,hBayesDM upstream v1.1.1 include,9005b20ea66df16b24efe0508e1fd84080390bd9505c62f3f909a9084a4a83a5,Exact upstream blob dec428a6c95e76c5fea3a6ee49a4795ad69578a0.
+src/recovery/par4_simulator.py,Par4 simulation,826d003e3103c43e03f18f2dbcf86cd108ef28533c7613c74e84db803530b19e,Exact four computational functions; archival self-test omitted from runtime module.
+src/recovery/fixed_target_simulator.py,M4 simulation,9acccae3af889167c8cea78d06eb6166385f6896a585e19fa42e43763ffc5dee,Exact source bytes.
+src/posterior_predictive/synthetic_summary.py,G2/G3 shared summary,072fd09c15e3b523586086c487150ae6d8c47d1b1a2606dfdd88d560fd4481fa,Selected computational functions unchanged; removed HPC staging and submission code.
+src/posterior_predictive/own_generator.py,G2 own-generator PPC,c0f72341bb0aa63938ac11b326602ba6991f12c37d015b06135330bbcd88177e,Exact computational functions; simulation driver uses explicit posterior paths.
+src/mimicry/par4_to_fixed_target.py,G3 cross-model PPC,00acfe60a23ed6153eb2f401060300847f8d94dcf287434f0c62a02fc1741a82,Exact summary and seed functions; removed HPC wrappers.
+src/mimicry/fixed_target_to_par4.py,G3 cross-model PPC,8b918a65c15506e3d166578550cf9f5cd5850be663e61ab723884ea9ac258de2,Exact summary and seed functions; removed HPC wrappers.
+src/fitting/par4.py,Par4 Full30 A,f22547f4b571195b888e6843b3c68289d506c9d46f54d76498f9c4af984d8043,"Identical fitting/extraction body after parameterizing settings, NumPy seed and report label."
+src/fitting/par4.py,Par4 Full30 B,d4b847128488861ccd676e21775c570294d95090524985d7b0f15bc8b809922a,"Identical fitting/extraction body after parameterizing settings, NumPy seed and report label."
+src/fitting/par4.py,Par4 First20 A,d5d1e8a230c70f906b25281d648977928cd1bca5439b6d4df12e85ca45b809ab,"Identical fitting/extraction body after parameterizing settings, NumPy seed and report label."
+src/fitting/par4.py,Par4 First20 B,08b1507558080cf88258c67de64829c5043190e714ef215521b695d675c51a05,"Identical fitting/extraction body after parameterizing settings, NumPy seed and report label."
+src/fitting/fixed_target.py,M4 Full30 A,44f973df4fb43c9c459b438a403f715e715634999eee27a822610c448f35f3f5,Shared final extraction and diagnostic functions; parameterized session length and output path.
+src/fitting/fixed_target.py,M4 Full30 B,b468848ba2da62949577af0cdfd3946f3bf89ec30102ed1aeaed1f4dc9e007a4,Shared final extraction and diagnostic functions; parameterized session length and output path.
+src/fitting/fixed_target.py,M4 First20 A repair,6ce24236f90ca201aeb899f3b8ff4fb451450f5406d8789dd9da2484e9ef7d0a,Shared final extraction and diagnostic functions; parameterized session length and output path.
+src/fitting/fixed_target.py,M4 First20 B,a4600b88920be76dd42b27a854836ed028ac7d1d90efdba7494208c5c40bd100,Shared final extraction and diagnostic functions; parameterized session length and output path.
+src/recovery/par4_summary.py,Par4 30-balloon recovery,290e167c7db3a319577ee705d7803d4d6c44a4c686a457d043463ce497a0395e,Exact recovery calculation from retained replication-3 runner; explicit data arguments and returned tables.
+src/recovery/fixed_target_summary.py,M4 30-balloon recovery,144a980a373989e56453abed857da7a854f0472cfb65988c3d58f2bd8b1d825e,"Exact extraction, summary and diagnostic functions; removed execution and scheduler wrappers."
+src/mimicry/fit_par4_to_fixed_target_data.py,G3 reverse cross-fit,0bc45052d57a2c42c42a19275f3dc7248cfae44fe747444e569692e5dac49f2a,"Final seeded sampling hook, extraction, likelihood and diagnostic functions; removed scheduler and internal attempt identifiers."
+src/mimicry/fit_fixed_target_to_par4_data.py,G3 forward cross-fit,838f1810382cc09aceead2b784080eb616bb89bf3cb54bfb64c338ef9c3e366d,Exact final extraction and diagnostics; separate portable sampling launcher.
+src/recovery/generate_par4.py,Par4 fixed-truth generation,192582100d23b2f31bd69b8f0f1887985c2d2b2810d1d777746ae5285eb77559,Independent likelihood check copied; original SeedSequence and cohort loop moved into function.
+src/recovery/fit_par4.py,Par4 recovery fitting,290e167c7db3a319577ee705d7803d4d6c44a4c686a457d043463ce497a0395e,Portable adapter from final recovery runner; preserves joint permuted selection and same-draw likelihood check. Not sampler-tested.
+src/recovery/fit_fixed_target.py,M4 recovery fitting,144a980a373989e56453abed857da7a854f0472cfb65988c3d58f2bd8b1d825e,Portable sampling and export wrapper using original recovery functions; not sampler-tested.
+src/posterior_predictive/real_data.py,Real-data Par4 predictive checks,eb6ea80934d8df1482eee1cbbf70591130adc74be7b560683a4916726e22ac98,Original selection and calculation loops with explicit array inputs; no simulation executed.
+src/posterior_predictive/own_generator.py,G2 posterior selection and loop,c0f72341bb0aa63938ac11b326602ba6991f12c37d015b06135330bbcd88177e,Original selection and calculation loops with explicit array inputs; no simulation executed.
+src/mimicry/par4_to_fixed_target.py,G3 forward posterior selection and loop,00acfe60a23ed6153eb2f401060300847f8d94dcf287434f0c62a02fc1741a82,Original selection and calculation loops with explicit array inputs; no simulation executed.
+src/mimicry/fixed_target_to_par4.py,G3 reverse posterior selection and loop,8b918a65c15506e3d166578550cf9f5cd5850be663e61ab723884ea9ac258de2,Original selection and calculation loops with explicit array inputs; no simulation executed.
