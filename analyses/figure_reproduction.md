@@ -1,11 +1,5 @@
-# Figure reproduction
+# Figures
 
-From the repository root, install the verification environment and run:
+The publication directory contains all 28 figures from the final manuscript and Supplementary Materials supplied by the authors. The 28 PNG files are the author-supplied artwork. The PDF and SVG files supplied with them are retained. Where the authors supplied only PNG (Figures 3, D1, E5 and E6), the other two files embed the same raster image and are not vector graphics.
 
-```bash
-python scripts/rebuild_figures.py --output outputs/figure_rebuild
-```
-
-The output directory must not exist. `--family` selects one family; the registry in `src/figures/registry.py` maps each family to its source tables and manuscript labels. The ten builders retain the numerical checks and plotting functions of the archived analyses, with portable paths. They read the existing aggregate and synthetic-result tables rather than fitting models or generating new posterior predictive samples.
-
-All 24 included publication figures can be rebuilt in PNG, PDF and SVG. An additional fixed-target recovery hyperparameter figure is produced in its family subdirectory. The archived publication figures remain unchanged. Rebuilt graphics are not required to be byte-identical: rendering libraries and metadata can differ. Source hashes and the comparison of rebuilt and publication PNGs are recorded in `provenance/portable_figure_sources.csv` and `provenance/figure_rebuild_qa.csv`. Figures 1 and A1 await monetary-data reconciliation; Figures 2 and C1 await participant-level disclosure review.
+Run `python scripts/rebuild_figures.py --output outputs/figure_rebuild` from the repository root. The output directory must not exist. Use `--family` to select one analysis. The builders read numerical tables and generate PNG, PDF and SVG without rerunning model fits. They cover 24 figures. Figures 3, D1, E5 and E6 use the preceding graphical layout; they are not exact reconstructions of the final artwork. Figures 1, 2, A1 and C1 require additional generators and approved input data. Reconstructed figures are separate from the publication files. `figures/FIGURE_MANIFEST.csv` records the provenance and SHA-256 checksum of each publication file.

@@ -9,8 +9,8 @@ SOURCE_SHA = {
  'tables/validated_synthetic_source/core_individual_posterior_recovery.csv':'5b2b065f2955e43d63d261513a56678b32039fb2f4c80021d7a61fef231ff16a',
  'tables/validated_synthetic_source/core_recovery_by_replication.csv':'b9a580a04abf972b1b1bf4b6fc2a82bd9ee88c5c17157a1ae64befbb55a632eb',
  'tables/validated_synthetic_source/core_fit_diagnostics.csv':'d1ba595c0ab17dfd58c5b76ad270bb5b0042a22f0694bc1062298f43a4005566',
- 'tables/02_metrics/TableS_RecoverySummary.csv':'41454a092e5fc0f01ad134303e23b9d112b7727d531f4f2385fc3f6b0321260c',
- 'tables/03_problem_vectors/TableS_ProblemVectors_Summary.csv':'ddeaad63f09fde960e884347677c1a260011002480dba59086e2d7160f6eb848',
+ 'tables/metrics/TableS_RecoverySummary.csv':'41454a092e5fc0f01ad134303e23b9d112b7727d531f4f2385fc3f6b0321260c',
+ 'tables/problem_vectors/TableS_ProblemVectors_Summary.csv':'ddeaad63f09fde960e884347677c1a260011002480dba59086e2d7160f6eb848',
  'manuscript_and_responses/SUPPLEMENT_PARAMETER_RECOVERY_DRAFT.md':'361015b902e4664364d785652a8b16609973cc198f23dc0a845469e159282e47',
 }
 
@@ -184,8 +184,8 @@ def validate_sources(source):
     rows=csv_read(source/'tables/validated_synthetic_source/core_individual_posterior_recovery.csv')
     rep=csv_read(source/'tables/validated_synthetic_source/core_recovery_by_replication.csv')
     fits=csv_read(source/'tables/validated_synthetic_source/core_fit_diagnostics.csv')
-    summary=csv_read(source/'tables/02_metrics/TableS_RecoverySummary.csv')
-    examples=csv_read(source/'tables/03_problem_vectors/TableS_ProblemVectors_Summary.csv')
+    summary=csv_read(source/'tables/metrics/TableS_RecoverySummary.csv')
+    examples=csv_read(source/'tables/problem_vectors/TableS_ProblemVectors_Summary.csv')
     assert (len(rows),len(rep),len(fits),len(summary),len(examples))==(2400,40,10,4,4)
     rep_ids={int(z['replication']) for z in rep}
     assert rep_ids==set(range(1,11))

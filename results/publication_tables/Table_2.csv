@@ -1,6 +1,6 @@
-Model,Estimator,A total,B total,A / decision,B / decision
+Model,Estimator,Reward total,Burst-min. total,Reward / decision,Burst-min. / decision
 M0 Random,Fixed .5,−55860.73,−44959.61,−0.69315,−0.69315
 M1 Constant,Posterior-mean plug-in,−5025.11,−5617.74,−0.06235,−0.08661
 M2 Pump-index logistic,MAP plug-in,−4022.31,−4677.46,−0.04991,−0.07211
-M3 Par4,Integrated leave-in,−3772.10,−4489.03,−0.04681,−0.06921
-M4 Fixed target,Integrated leave-in,−4020.04,−4714.66,−0.04988,−0.07269
+M3 Par4,Posterior integrated,−3772.10,−4489.03,−0.04681,−0.06921
+M4 Fixed target,Posterior integrated,−4020.04,−4714.66,−0.04988,−0.07269

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use these materials, please cite the accompanying study."
-title: "Discriminating Positive and Negative Components of Risky Decision Making Through Instructional Framing and Cognitive Modeling"
+title: "Reward Maximization versus Burst Minimization in the BART: What Instructions Change and What Models Can Tell Us"
 authors:
-  - family-names: Nejati
-    given-names: Vahid
-    orcid: "https://orcid.org/0000-0003-0419-5207"
   - family-names: Amani Rad
     given-names: Jamal
     orcid: "https://orcid.org/0000-0002-7322-7412"
+  - family-names: Nejati
+    given-names: Vahid
+    orcid: "https://orcid.org/0000-0003-0419-5207"
 repository-code: "https://github.com/amanirad/bart-instructional-framing"
 type: software

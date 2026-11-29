@@ -1,51 +1,48 @@
-# Discriminating Positive and Negative Components of Risky Decision Making Through Instructional Framing and Cognitive Modeling
+# Reward Maximization versus Burst Minimization in the BART: What Instructions Change and What Models Can Tell Us
 
-Vahid Nejati and Jamal Amani Rad
+Jamal Amani Rad and Vahid Nejati
 
-## Overview
+## Study
 
-This repository is intended to accompany the study of instructional framing in the Balloon Analogue Risk Task (BART). The experiment compares reward-maximization and burst-minimization instructions in a paired design. The computational analyses compare random responding, constant and pump-index continuation policies, the hierarchical four-parameter model (Par4), and a hierarchical fixed-target model.
+We examined how instructions to maximize earnings or minimize balloon bursts change decisions in the Balloon Analogue Risk Task (BART). Sixty participants completed two counterbalanced sessions of 30 balloons. We compared paired behavioral outcomes and fitted five conditional choice models: random responding (M0), constant continuation probability (M1), pump-index logistic regression (M2), the four-parameter belief-updating model (M3, Par4), and a hierarchical fixed-target model (M4). We also examined prediction on the final ten balloons, posterior predictive performance, parameter recovery and cross-model mimicry.
 
 ## Repository structure
 
-```
-data/             Synthetic generating parameters and trajectories
-src/              Model definitions and analysis kernels
-analyses/         Analysis descriptions and execution requirements
-results/          Numerical source tables and publication tables
-figures/          Publication figures cleared for candidate staging
-scripts/          Data and file-integrity verification
-tests/            Conditional likelihood checks
-environment/      Software versions
-provenance/       File inventory and checksums
-```
+| Directory | Contents |
+| --- | --- |
+| `data/` | Synthetic generating parameters, complete trajectories and fitting inputs |
+| `src/` | Model implementations, analysis functions and figure-generation code |
+| `analyses/` | Analysis methods, inputs and execution instructions |
+| `results/` | Numerical results and all 41 manuscript and supplementary tables |
+| `figures/publication/Main/` | Figures 1–3 |
+| `figures/publication/Supplementary_Materials/` | Figures A1, C1, D1, E1–E12, F1–F4 and G1–G6 |
+| `scripts/` | Data checks, figure generation and conditional prediction |
+| `tests/` | Numerical and input-validation tests |
+| `environment/` | Software versions |
+| `provenance/` | File checksums and source information |
 
-## Verification
+## Data
 
-From the repository root, run:
+The synthetic recovery experiments use 60 generating vectors per model and ten independent trajectories for each cohort. The complete trajectories contain 200 balloons per person for Par4 and 30 for M4. The synthetic threshold distribution is discrete uniform from 1 to 128. This assumption does not independently establish the threshold law of the original experiment. See [data documentation](data/README.md) for the input format.
+
+Access to anonymized participant-level experimental data will comply with participant consent and ethical approval. The current private repository includes the author-supplied publication figures and aggregate tables. Experimental trial-level data and real individual posterior draws are not included pending access review. The earnings figures and Table 1 match the final manuscript supplied by the authors; their underlying monetary records have not been independently reconciled in this package.
+
+## Running the code
+
+Install the verification dependencies in a separate Python environment. Run the following commands from the repository root:
 
 ```bash
+python -m pip install -r environment/requirements-verification.txt
 python scripts/verify_manifest.py
 python scripts/verify_synthetic_data.py
 python -m unittest discover -s tests -v
-```
-
-The first two commands use the Python standard library. The analysis-kernel tests require NumPy, SciPy, pandas and statsmodels (see `environment/`). These commands do not fit models, modify data or reproduce posterior draws.
-
-## Data and scope
-
-Each model's synthetic cohort contains 60 fixed generating vectors and ten independent realizations. The synthetic explosion thresholds are independent discrete uniform integers from 1 to 128; this is a simulation assumption, not independent verification of the experimental task software. Real participant-level data and posterior draws are excluded from this candidate. Access to anonymized participant-level data is subject to participant consent and ethical approval.
-
-The numerical tables include archived aggregate outputs and the displayed values of the manuscript tables. The latter retain publication rounding and are not a substitute for full-precision analysis inputs. The First20 Par4 fit in condition A did not pass the strict sampling diagnostic screen; the corresponding held-out score is qualified. Nested-length recovery results with unsuccessful diagnostics remain exploratory. The monetary comparison remains provisional and is not included in this candidate. Model scores use voluntary choice opportunities; an explosion censors the unobserved stop decision. Full30 scores are descriptive leave-in scores and the First20/Last10 comparison is conditional on observed feedback.
-
-## Reproducing figures and conditional prediction
-
-```bash
 python scripts/rebuild_figures.py --output outputs/figure_rebuild
 ```
 
-The command rebuilds all 24 included publication figures from the numerical source tables in three formats. The publication files themselves are immutable. See [figure reproduction](analyses/figure_reproduction.md) for the figure registry and rendering checks. The [temporal prediction guide](analyses/temporal_prediction.md) documents the conditional scoring command and required First20 posterior exports. [Historical fitting settings](analyses/model_fitting.md) are documented separately.
+The figure builders use saved numerical results. They regenerate 24 figures in a separate directory and leave the publication artwork unchanged. Four of these builders (Figures 3, D1, E5 and E6) still use the preceding graphical layout; the final artwork is included in the publication folder. The remaining four figures (1, 2, A1 and C1) do not yet have portable generators. See [figure reproduction](analyses/figure_reproduction.md). The [analysis guide](analyses/README.md) explains the model comparisons, recovery studies and predictive checks. The [temporal prediction guide](analyses/temporal_prediction.md) describes the required training-posterior inputs.
 
-## Release status
+Full-session scores are descriptive leave-in scores. Prediction on balloons 21–30 uses the training posterior and observed feedback. The condition A Par4 training fit did not meet the strict sampling diagnostic criterion. Recovery across varying session lengths includes exploratory fits with unsuccessful diagnostics. These limitations are retained in the numerical tables.
 
-This is a staging candidate for author and rights review, not a complete executable reproduction or a published release. Figure reconstruction and unit tests have been run locally. Full model fitting, posterior export, real-data scoring, predictive simulation and recovery/mimicry execution workflows remain to be validated. The original Par4 implementation is from hBayesDM 1.1.1 (Ahn, Haines & Zhang, 2017; DOI: 10.1162/CPSY_a_00002); the upstream licence and Stan include must accompany any redistribution. Licensing of author-created materials and data access will be finalized before release.
+## Reproduction and access
+
+The verification and plotting commands do not fit models or regenerate posterior draws. The full fitting and posterior-export workflow, reproduction from original participant-level data, and the remaining figure builders require further verification. See [model fitting](analyses/model_fitting.md) for the recorded settings. The official Par4 model is distributed with hBayesDM 1.1.1; its upstream licence and include file must be retained when redistributed. Code licensing and participant-data access must be resolved before public release.

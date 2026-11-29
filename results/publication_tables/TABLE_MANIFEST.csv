@@ -1,7 +1,8 @@
 table,caption,rows,columns,path
+Table 1,Table 1. Behavioral outcomes by instructional condition.,4,7,results/publication_tables/Table_1.csv
 Table 2,Table 2. Conditional log scores for the full 30-balloon sessions.,6,6,results/publication_tables/Table_2.csv
 Table 3,Table 3. Conditional prediction on balloons 21–30.,3,7,results/publication_tables/Table_3.csv
-Table 4,Table 4. Par4 condition contrasts on the individual and group-location scales.,5,5,results/publication_tables/Table_4.csv
+Table 4,Table 4. Par4 condition contrasts for participant averages and transformed group means.,5,5,results/publication_tables/Table_4.csv
 Table A1,Table A1. Balloon bursts by session and instruction sequence. Each cell contains 30 participants and shows the mean (SD) of burst balloons per 30 trials.,3,4,results/publication_tables/Table_A1.csv
 Table A2,Table A2. Main crossover contrasts for burst counts. Estimates are signed according to the contrast label and are expressed in bursts per 30 balloons. All confidence intervals are two-sided 95% t intervals.,4,5,results/publication_tables/Table_A2.csv
 Table A3,Table A3. Exploratory comparisons for balloon bursts. Mean differences and 95% confidence intervals are in bursts. The last column gives Holm-adjusted p values for the four displayed tests.,5,5,results/publication_tables/Table_A3.csv
@@ -12,7 +13,7 @@ Table B2,Table B2. Diagnostics for the fits used in the comparisons.,9,7,results
 Table C1,Table C1. Distribution of Full30 integrated participant-block differences.,3,7,results/publication_tables/Table_C1.csv
 Table C2,Table C2. Sensitivity of the held-out comparison to posterior integration.,3,5,results/publication_tables/Table_C2.csv
 Table C3,"Table C3. Temporal prediction benchmarks, by estimation method.",15,5,results/publication_tables/Table_C3.csv
-Table C4,Table C4. Matched individual differences between Par4 and the earlier baseline comparators.,9,6,results/publication_tables/Table_C4.csv
+Table C4,Table C4. Matched individual differences between Par4 and fixed or plug-in baseline policies.,9,6,results/publication_tables/Table_C4.csv
 Table D1,Table D1. Twenty condition-level PPC metrics.,21,6,results/publication_tables/Table_D1.csv
 Table D2,Table D2. Nine descriptive A-minus-B PPC differences.,10,4,results/publication_tables/Table_D2.csv
 Table D3,Table D3. Continuation decisions at observed pump opportunities and two distinct model checks.,15,6,results/publication_tables/Table_D3.csv
@@ -22,7 +23,7 @@ Table E2,Table E2. Replication-level Par4 recovery metrics.,41,9,results/publica
 Table E3,Table E3. Repeated recovery errors in two synthetic generating vectors.,5,6,results/publication_tables/Table_E3.csv
 Table E1a,Table E1a. Between-replication variability of absolute recovery errors and interval coverage.,5,5,results/publication_tables/Table_E1a.csv
 Table E2a,Table E2a. Sampler and likelihood diagnostics for every retained Par4 recovery fit.,11,7,results/publication_tables/Table_E2a.csv
-Table E4,Table E4. Nested-balloon sensitivity: diagnostic status and correlation.,10,9,results/publication_tables/Table_E4.csv
+Table E4,Table E4. Recovery correlations and sampling diagnostics by session length.,10,9,results/publication_tables/Table_E4.csv
 Table E5,Table E5. Conditional prediction for five selected synthetic truth vectors.,6,6,results/publication_tables/Table_E5.csv
 Table E6,Table E6. Composite recovery for selected synthetic truth vectors.,6,9,results/publication_tables/Table_E6.csv
 Table E7,Table E7. Local information summaries at selected synthetic truth vectors.,11,8,results/publication_tables/Table_E7.csv
@@ -30,10 +31,10 @@ Table E8,"Table E8. Fixed-target recovery, ten trajectories per generating pair.
 Table E9,Table E9. M4 replication-specific recovery and sampler diagnostics.,11,8,results/publication_tables/Table_E9.csv
 Table E9a,Table E9a. Fixed-target recovery: interval widths and additional diagnostics.,11,6,results/publication_tables/Table_E9a.csv
 Table F1,Table F1. Own-generator posterior predictive summaries across ten replications per model.,13,7,results/publication_tables/Table_F1.csv
-Table F2a,Table F2a. M3 own-generator results by replication.,11,4,results/publication_tables/Table_F2a.csv
-Table F2b,Table F2b. M3 own-generator results by replication.,11,4,results/publication_tables/Table_F2b.csv
-Table F3a,Table F3a. M4 own-generator results by replication.,11,4,results/publication_tables/Table_F3a.csv
-Table F3b,Table F3b. M4 own-generator results by replication.,11,4,results/publication_tables/Table_F3b.csv
+Table F2a,"Table F2a. M3-generated data and predictions by replication: mean pumps, total pumps and burst counts.",11,4,results/publication_tables/Table_F2a.csv
+Table F2b,Table F2b. M3-generated data and predictions by replication: burst rates and cash-out summaries.,11,4,results/publication_tables/Table_F2b.csv
+Table F3a,"Table F3a. M4-generated data and predictions by replication: mean pumps, total pumps and burst counts.",11,4,results/publication_tables/Table_F3a.csv
+Table F3b,Table F3b. M4-generated data and predictions by replication: burst rates and cash-out summaries.,11,4,results/publication_tables/Table_F3b.csv
 Table G1,Table G1. Aggregate generated statistics and own-/cross-model posterior predictive summaries.,13,6,results/publication_tables/Table_G1.csv
 Table G2,Table G2. Cross-model pointwise predictive coverage by summary family.,11,6,results/publication_tables/Table_G2.csv
 Table G3,"Table G3. Cross-model parameter correspondence, one realization per direction.",5,6,results/publication_tables/Table_G3.csv

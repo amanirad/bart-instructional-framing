@@ -185,7 +185,7 @@ def combined(df,out,name,panels):
 FIGURES = ('FigS_NestedRecovery_4Panel', 'FigS_NestedMCMC_4Panel')
 
 def build(source, output):
-    df = read_checked(source / 'nested_exploratory_diagnostic_audit_v2.csv')
+    df = read_checked(source / 'nested_exploratory_diagnostic_audit.csv')
     set_style()
     combined(df, output, FIGURES[0], [(panel_recovery,p) for p in PARS])
     combined(df, output, FIGURES[1], [(panel_rhat,None),(panel_ess,None),(panel_div,None),(panel_tree,None)])

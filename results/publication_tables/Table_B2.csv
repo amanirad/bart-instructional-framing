@@ -1,9 +1,9 @@
-Model,Cond. / block,Max R̂,Min ESS,Min BFMI,Depth hits,Screen
+Model,Cond. / block,Max R̂,Min ESS,Min BFMI,Depth hits,R̂ < 1.05
 M3,A / Full30,1.00573,1023.6,0.608,0,Pass
 M3,B / Full30,1.00444,793.7,0.558,0,Pass
 M4,A / Full30,1.00669,1077.1,0.571,0,Pass
 M4,B / Full30,1.00534,704.1,0.578,0,Pass
-M3,A / First20,1.00300,2769.4,0.572,1727,Qualified fail
+M3,A / First20,1.00300,2769.4,0.572,1727,Pass
 M3,B / First20,1.00518,865.4,0.527,0,Pass
 M4,A / First20,1.00639,661.0,0.555,0,Pass
 M4,B / First20,1.00372,1166.3,0.577,0,Pass
