@@ -1,6 +1,6 @@
 # Calculations from saved analysis inputs
 
-`scripts/replay_analysis.py` prepares numerical analyses using trial records and saved posterior samples. The checks described below reproduce selected numerical summaries and the main paired and crossover contrasts. Full posterior-based replay requires the original posterior files.
+`scripts/replay_analysis.py` prepares numerical analyses using trial records and saved posterior samples. The checks described below reproduce selected numerical summaries and the main paired and crossover contrasts. The empirical posterior files are in `posteriors/empirical/`. Synthetic recovery and cross-fit calculations use their corresponding archived draws.
 
 ## Numerical checks using the included data
 
@@ -49,7 +49,7 @@ The experimental trial records use `outcome_raw=0` for bursts and `outcome_raw=1
 
 The individual M2 model uses a normal-prior MAP estimate and `(pump_index - 25)/25`. The condition-pooled M2 model uses maximum likelihood and `(pump_index - 64.5)/64`. The two baselines have distinct parameterizations. Full-session plug-in scores and integrated hierarchical leave-in scores describe separate estimands. The matched temporal analysis retains its own baseline definitions and conditional uncertainty intervals. The A Par4 training fit failed the strict HMC screen, so its predictive score is exploratory.
 
-Full-session M3 and M4 likelihood arrays have 1,000 iterations by four chains, with respectively 309 and 2,105 named scalar columns. The real Par4 PPC uses 4,000 permuted draws per condition. Synthetic Par4 recovery and own-generator calculations use 8,000 permuted draws; the cross-fit uses 2,000 iterations by four chains. M4 predictive calculations use 1,000 iterations by four chains. Selection of joint draws must retain the original ordering. The adapters verify shapes, parameter names and support. The original archives and fit reports are still required to establish provenance for each input.
+Full-session M3 and M4 likelihood arrays have 1,000 iterations by four chains, with respectively 309 and 2,105 named scalar columns. The real Par4 PPC uses 4,000 permuted draws per condition. Synthetic Par4 recovery and own-generator calculations use 8,000 permuted draws; the cross-fit uses 2,000 iterations by four chains. M4 predictive calculations use 1,000 iterations by four chains. Selection of joint draws must retain the original ordering. The adapters verify shapes, parameter names and support. The empirical file index and fitting settings provide the source digests and diagnostic status; synthetic-fit workflows use their corresponding archive records.
 
 ## Nested-length recovery
 

@@ -12,6 +12,7 @@ We examined how instructions to maximize earnings or minimize balloon bursts aff
 | --- | --- |
 | `data/` | Experimental trials, session order, earnings, model inputs and synthetic datasets |
 | `src/` | Model implementations, analysis functions and plotting routines |
+| `posteriors/` | Empirical posterior draws, sampler diagnostics and predictive replicates |
 | `analyses/` | Analysis methods and execution instructions |
 | `results/` | Numerical results and 41 manuscript and supplementary tables |
 | `figures/publication/Main/` | Figures 1–3 |
@@ -26,6 +27,10 @@ We examined how instructions to maximize earnings or minimize balloon bursts aff
 The experimental dataset contains 3,600 trials from 60 participants. The study index links the two conditions. The condition-specific CSVs provide the inputs to the fitted models. Participant-level files contain session sequence, outcome counts and recorded monetary totals. We use the recorded condition totals for the paired earnings analysis in Table 1.
 
 The synthetic recovery experiments use 60 generating vectors per model and ten independent trajectories for each cohort. The full trajectories contain 200 balloons per person for Par4 and 30 for M4. Simulations assume a discrete uniform threshold distribution over integers 1–128. See the [data guide](data/README.md) and [experimental data dictionary](data/empirical/DATA_DICTIONARY.md).
+
+## Posterior samples
+
+The eight empirical fits contain 40,000 retained joint posterior draws across the two models, two conditions and two fitting windows. We provide the original chain arrays and sampler fields, together with the permuted Par4 draws and 500 predictive replicates per condition. See the [posterior file guide](posteriors/README.md).
 
 ## Running the code
 
@@ -49,4 +54,4 @@ Full-session scores describe fit to the observed sessions. Temporal prediction u
 
 The [analysis guide](analyses/README.md) lists the workflows and numerical outputs. [Model fitting](analyses/model_fitting.md) describes the M0–M4 implementations and sampling settings. [Temporal prediction](analyses/temporal_prediction.md), [recovery and predictive checks](analyses/recovery_and_predictive_checks.md), and [saved-input analysis](analyses/saved_input_analysis.md) explain the required inputs and scoring conventions.
 
-The included tests and saved-result checks cover the released numerical inputs. Full posterior-based replay requires the corresponding posterior arrays and sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.
+The included tests and saved-result checks cover the released numerical inputs. The empirical posterior archives are included in `posteriors/`. Recovery and cross-model replay require the corresponding synthetic-fit archives. Model refitting uses the sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.

@@ -8,4 +8,4 @@ The fitting and posterior-extraction routines are in `src/fitting/par4.py` and `
 
 The full-session trial files are in `data/empirical/`, with model indices 1–60 for A and 61–120 for B. Supply the exact training subset for a First20 fit and a verified participant mapping for paired prediction. `scripts/export_posterior.py` converts labelled unpermuted draws to the format used by temporal scoring. Preserve the ordering of permuted draws for predictive simulations.
 
-The verification environment covers numerical kernels and input checks. Full fitting requires the sampler environment and full posterior-based replay requires the original draw files.
+The verification environment covers numerical kernels and input checks. The original empirical draw files and sampler fields are available in [`posteriors/`](../posteriors/README.md). Full fitting uses the sampler environment.
