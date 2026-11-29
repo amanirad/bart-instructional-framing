@@ -1,0 +1,11 @@
+module,source_sha256,source_name,adaptation
+src/figures/par4_recovery.py,18f02a3581a194dd86d16bf99c75246929599a8ef7aea06961470e31602b1d4b,par4figs/builder.py,Retained numerical checks and plotting functions; local input and output paths replace archive/HPC orchestration.
+src/figures/fixed_target_recovery.py,0358e2ae051a22d3230dfb35a36fcd23fd8918a566957bb6c4e9ce169e933d64,m4figs/builder.py,Retained numerical checks and plotting functions; local input and output paths replace archive/HPC orchestration.
+src/figures/own_generator.py,c4cd2a283a565376bfcd59ddcc0298564132b0970e0ab752336760932f133906,g2style/builder.py,Retained numerical checks and plotting functions; local input and output paths replace archive/HPC orchestration.
+src/figures/mimicry_parameters.py,71ba76f632bf93da9d70baf9f207ff30ee2bd99db37cd577be64079f4e9e09fd,g3style/builder.py,Retained numerical checks and plotting functions; local input and output paths replace archive/HPC orchestration.
+src/figures/mimicry_behavior.py,7a317c19b24873c89d9e02464861efec1b693be0ede10cfd7a5aea8e0492514f,g3legacy/builder.py,Retained numerical checks and plotting functions; local input and output paths replace archive/HPC orchestration.
+src/figures/recovery_errors.py,a64337f9603c136b5779c22fc77abba238fd94d766cc02211cd59df7f44fc001,generate_publication_figures.py,"Original plotting and data-validation functions; portable entry point, no new fitting."
+src/figures/nested_recovery.py,c95425c4fd47db8fc943e4ccd98474399e43b8227d6a26d790547f9a0ffcd1b2,plot_nested_recovery.py,"Original plotting and data-validation functions; portable entry point, no new fitting."
+src/figures/predictive_composites.py,09d7ff90ca8b48ee42b962b602517e6a417aa24b8bec887c42724ad3a3dd4390,plot_predictive_composites.py,"Original plotting and data-validation functions; portable entry point, no new fitting."
+src/figures/local_information.py,99ffc39014190389348c823040796ddbaae68fb68eae72fd9ccff4061855f74c,plot_local_information.py,"Original plotting and data-validation functions; portable entry point, no new fitting."
+src/figures/real_ppc.py,9b0062fe9c9530853812e900b4d3fdfa6697c8c0491a4a6604782cdb6d3f78c1,rebuild_ppc_original.py,"Original plotting and data-validation functions; portable entry point, no new fitting."

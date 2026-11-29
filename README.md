@@ -38,6 +38,14 @@ Each model's synthetic cohort contains 60 fixed generating vectors and ten indep
 
 The numerical tables include archived aggregate outputs and the displayed values of the manuscript tables. The latter retain publication rounding and are not a substitute for full-precision analysis inputs. The First20 Par4 fit in condition A did not pass the strict sampling diagnostic screen; the corresponding held-out score is qualified. Nested-length recovery results with unsuccessful diagnostics remain exploratory. The monetary comparison remains provisional and is not included in this candidate. Model scores use voluntary choice opportunities; an explosion censors the unobserved stop decision. Full30 scores are descriptive leave-in scores and the First20/Last10 comparison is conditional on observed feedback.
 
+## Reproducing figures and conditional prediction
+
+```bash
+python scripts/rebuild_figures.py --output outputs/figure_rebuild
+```
+
+The command rebuilds all 24 included publication figures from the numerical source tables in three formats. The publication files themselves are immutable. See [figure reproduction](analyses/figure_reproduction.md) for the figure registry and rendering checks. The [temporal prediction guide](analyses/temporal_prediction.md) documents the conditional scoring command and required First20 posterior exports. [Historical fitting settings](analyses/model_fitting.md) are documented separately.
+
 ## Release status
 
-This is a staging candidate for author and rights review, not a complete executable reproduction or a published release. The original analysis kernels are included for conditional choice scoring, paired contrasts, crossover contrasts and Par4 predictive checks. Full execution scripts, fitted posterior inputs, figure-generation wrappers and their software provenance require portability and release review before inclusion. The original Par4 implementation is from hBayesDM 1.1.1 (Ahn, Haines & Zhang, 2017; DOI: 10.1162/CPSY_a_00002); the upstream licence and Stan include must accompany any redistribution. Licensing of author-created materials and data access will be finalized before release.
+This is a staging candidate for author and rights review, not a complete executable reproduction or a published release. Figure reconstruction and unit tests have been run locally. Full model fitting, posterior export, real-data scoring, predictive simulation and recovery/mimicry execution workflows remain to be validated. The original Par4 implementation is from hBayesDM 1.1.1 (Ahn, Haines & Zhang, 2017; DOI: 10.1162/CPSY_a_00002); the upstream licence and Stan include must accompany any redistribution. Licensing of author-created materials and data access will be finalized before release.

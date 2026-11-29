@@ -10,4 +10,4 @@
 | Own-generator validation | Appendix F | `results/own_generator/` | Saved synthetic fits and predictive-check runner |
 | Cross-model mimicry | Appendix G | `results/mimicry/` | Saved synthetic cross-fits and predictive-check runner |
 
-The currently runnable checks are file integrity, synthetic dataset contracts, and the conditional likelihood and analysis-kernel unit tests. Full fitting and figure generation are not yet configured for portable execution. Do not substitute new fits or simulations for the archived numerical results without documenting the change.
+The runnable checks are file integrity, synthetic dataset contracts, conditional likelihood and analysis-kernel tests, and reconstruction of all 24 included figures from archived result tables. See [figure reproduction](figure_reproduction.md), [temporal prediction](temporal_prediction.md), and [historical model fitting](model_fitting.md). Full fitting, posterior export and simulation execution remain pending; do not substitute new fits or simulations for archived results without documenting the change.

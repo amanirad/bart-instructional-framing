@@ -1,0 +1,12 @@
+analysis,iterations_including_warmup,warmup,chains,adapt_delta,max_treedepth,initialization,recorded_seed,seed_scope,diagnostic_note,source_filename,source_sha256
+Par4 Full30 A,2000,1000,4,0.95,10,random,20261108,NumPy only,,final_fit.py,f22547f4b571195b888e6843b3c68289d506c9d46f54d76498f9c4af984d8043
+Par4 Full30 B,2000,1000,4,0.95,10,random,20261109,NumPy only,,final_fit.py,d4b847128488861ccd676e21775c570294d95090524985d7b0f15bc8b809922a
+Par4 First20 A,4000,2000,4,0.99,11,random,20261112,NumPy only,Strict HMC FAIL: 1727 treedepth hits,derived_fit_runner_a_final_hmc_v4.py,d5d1e8a230c70f906b25281d648977928cd1bca5439b6d4df12e85ca45b809ab
+Par4 First20 B,4000,2000,4,0.95,10,random,20261111,NumPy only,,derived_fit_runner_seed_only.py,08b1507558080cf88258c67de64829c5043190e714ef215521b695d675c51a05
+M4 Full30 A,2000,1000,4,0.95,12,random,2026111417,PyStan seed,,__main__.py,44f973df4fb43c9c459b438a403f715e715634999eee27a822610c448f35f3f5
+M4 Full30 B,2000,1000,4,0.95,12,random,2026111422,PyStan seed,,__main__.py,b468848ba2da62949577af0cdfd3946f3bf89ec30102ed1aeaed1f4dc9e007a4
+M4 First20 A initial,2000,1000,4,0.95,12,random,2026111513,PyStan seed,Initial fit: one divergence,__main__.py,5dfb7e5034d492b3c6217bd3fdd2866a514b3974634c00c44813582419968415
+M4 First20 A repair,2000,1000,4,0.99,12,random,2026111514,PyStan seed,One-attempt repair,__main__.py,6ce24236f90ca201aeb899f3b8ff4fb451450f5406d8789dd9da2484e9ef7d0a
+M4 First20 B,2000,1000,4,0.95,12,random,2026111512,PyStan seed,,__main__.py,a4600b88920be76dd42b27a854836ed028ac7d1d90efdba7494208c5c40bd100
+Par4 recovery rep01,4000,2000,4,0.95,10,vb,,Not established,,run.py,10ad704c0a82c487b165f7c5e363c37351399f5749ee4f85b7e90110bcee98df
+Par4 recovery rep03 rescue,4000,2000,4,0.95,10,random,,Not established,Retain unsuccessful variational initialization separately,run.py,290e167c7db3a319577ee705d7803d4d6c44a4c686a457d043463ce497a0395e

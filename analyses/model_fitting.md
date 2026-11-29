@@ -1,0 +1,5 @@
+# Historical model fitting
+
+`provenance/historical_fit_settings.csv` records selected configurations extracted from the archived fitting scripts, including source digests and the distinction between a NumPy seed and a PyStan sampler seed. It is a settings registry, not a complete execution manifest. The recorded NumPy seeds for the hBayesDM 1.1.1 wrapper do not establish deterministic replay of the Stan sampler. Par4 recovery includes a random-initialization rescue of replication 3; the earlier variational initialization failure remains part of the private provenance. Nested-length results with unsuccessful diagnostics remain exploratory.
+
+The fixed-target Stan definition is included. The official Par4 source, its upstream licence and includes must be obtained from the verified hBayesDM distribution before redistribution. The complete model-fitting launchers, historical dependency environments and posterior-export adapters still require review and validation. No new MCMC fits were run to prepare this repository version.

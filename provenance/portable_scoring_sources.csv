@@ -1,0 +1,4 @@
+module,source_sha256,adaptation
+src/prediction/par4_block.py,a70e87ba5a417063607adbbd70ec6a4c0cecb6702e6dcce0a416b588d666c160,"Original numerical implementation, unchanged"
+src/prediction/par4_block_reference.py,96deab556b78cd92d3ef92a4c3d690a3249bf99f5b2b3d241106e241bbb8e581,"Original numerical implementation, unchanged"
+src/prediction/fixed_target_block.py,3806de01d98a41a6cbb4129856f3ad5c43cf1e90ef447c1739f46b628784d1df,"Original numerical implementation, unchanged"
