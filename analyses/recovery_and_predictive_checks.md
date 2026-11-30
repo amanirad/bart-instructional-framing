@@ -2,7 +2,7 @@
 
 ## Parameter recovery
 
-We use fixed generating parameters for 60 synthetic participants per model and ten independent paths. The simulation and recovery routines are in `src/recovery/`. Par4 generation produces 200-balloon trajectories and nested fitting prefixes using the recorded seed sequence. The main recovery study uses 30 balloons per participant. Par4 replication 3 uses random initialization; the fitting settings and diagnostic results are recorded in the numerical tables.
+We use fixed generating parameters for 60 synthetic participants per model and ten independent paths. The simulation and recovery routines are in `src/recovery/`. Par4 generation produces 200-balloon trajectories and nested fitting prefixes using the recorded seed sequence. The main recovery study uses 30 balloons per participant. The original Par4 individual posterior arrays and fit reports are available in `posteriors/recovery/par4/`. Par4 replication 3 uses random initialization; the fitting settings and diagnostic results are recorded in the numerical tables.
 
 ## Posterior predictive checks
 

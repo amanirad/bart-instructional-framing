@@ -1,4 +1,6 @@
-# Empirical posterior samples
+# Posterior samples
+
+## Empirical fits
 
 We fitted the Par4 and fixed-target models separately in conditions A and B, using the full 30-balloon sessions and the first 20 balloons. Each fit contains four chains. The full-session fits and the fixed-target training fits retain 1,000 post-warmup iterations per chain; the Par4 training fits retain 2,000.
 
@@ -9,6 +11,10 @@ We fitted the Par4 and fixed-target models separately in conditions A and B, usi
 - `posterior_draws.npz` (Par4): the original permuted joint draws. The individual arrays `phi`, `eta`, `gam` and `tau` have shape (draw, participant). Group parameters and `sigma` share the draw axis. The draw order is preserved for predictive simulations.
 - `posterior_predictive/replicates.npz`: the real-data Par4 predictive simulations, with `pumps`, `burst` and `thresholds` of shape (2 conditions, 500 replications, 60 participants, 30 balloons). Conditions are ordered A, B; `draw_indices` refers to the zero-based permuted Full30 draw indices.
 
-The experimental fitting inputs and study-index correspondence are described in `data/empirical/DATA_DICTIONARY.md`. The condition A Par4 First20 fit is exploratory because it exceeded the tree-depth criterion. The remaining selected fits passed their recorded diagnostic screens. `FILE_INDEX.csv` records the array type, sample count and source checksum. `SHA256SUMS` provides file-integrity checks for this directory.
+The experimental fitting inputs and study-index correspondence are described in `data/empirical/DATA_DICTIONARY.md`. The condition A Par4 First20 fit is exploratory because it exceeded the tree-depth criterion. The remaining selected fits passed their recorded diagnostic screens. `FILE_INDEX.csv` records the empirical array type, sample count and source checksum. `SHA256SUMS` provides file-integrity checks for this directory.
 
 The archived arrays support conditional scoring and posterior predictive analyses using the original draw order. Use `allow_pickle=False` when loading NPZ files. See the repository analysis guides for the input formats and scoring conventions.
+
+## Parameter recovery
+
+The [Par4 recovery archive](recovery/par4/README.md) contains the ten 30-balloon fits, their original permuted individual draws and numerical fit reports. Its file index links each fit to the corresponding synthetic input.
