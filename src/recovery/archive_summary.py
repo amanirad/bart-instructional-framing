@@ -34,7 +34,7 @@ def diagnostics_ok(report):
 
 
 def aggregate(per_rep):
-    """Original ten-replication summary of all nine recovery metrics."""
+    """Summarize nine recovery metrics across ten replications."""
     assert len(per_rep)==40 and not per_rep.duplicated(['replication','parameter']).any()
     agg_rows = []
     for par in PARAMETERS:
@@ -50,7 +50,7 @@ def aggregate(per_rep):
 
 
 def nested_summary(table):
-    """Retain the final exploratory audit, including the failed n=60 point.
+    """Summarize exploratory nested-length recovery, including the incomplete 60-balloon fit.
 
     The 60-balloon values originate in a terminal audit at four-decimal
     precision; an original complete report is absent. No missing estimates

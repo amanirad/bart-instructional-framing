@@ -44,7 +44,7 @@ def load_data(src):
         assert (explosion>=0).all() and (explosion<=30).all()
     for v in ('EARNA','EARNB'):
         assert np.isfinite(data[v]).all() and (data[v]>=0).all()
-        # Recorded earnings are in multiples of 50 rials; the payout rule requires separate evidence.
+        # Check that recorded earnings are in multiples of 50 rials.
         assert np.all(data[v]%50==0)
     return data
 

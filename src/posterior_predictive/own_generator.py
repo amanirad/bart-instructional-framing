@@ -98,7 +98,7 @@ def by_level_ppc(model,rep,obs,pred):
 
 
 def run_replicate(rep, model, observed, m3arrays, m4arrays):
-    """Calculate the saved G2 summaries using the original posterior ordering.
+    """Calculate G2 summaries using joint posterior draws in their saved order.
 
     Observed records follow the episode convention in synthetic_summary.
     M3 uses 8,000 permuted joint draws; M4 uses 1,000 iterations by four

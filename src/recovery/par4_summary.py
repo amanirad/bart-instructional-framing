@@ -1,4 +1,4 @@
-"""Summarize the 30-balloon Par4 recovery posterior against fixed truths.
+"""Compare Par4 posterior estimates with the generating parameters.
 
 The correlation, bias, RMSE, regression and interval coverage are computed
 across the same 60 generating vectors in each replicate.

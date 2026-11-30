@@ -1,4 +1,4 @@
-"""Score approved condition-specific inputs using pre-existing First20 fits."""
+"""Score the last ten balloons using fits to the first twenty."""
 import argparse
 import json
 import sys

@@ -23,7 +23,7 @@ EMPIRICAL_SHA = '1526054f4d86a92db5b6f05289189a3040c8feb40a71028076b51f003e2adeb
 
 
 def verified_trial_hash(path: Path) -> str:
-    """Accept the archived input or its verified five-field publication projection."""
+    """Check the trial file against the study data checksums."""
     if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= 5_000_000:
         raise ValueError('Invalid trial input')
     digest = sha256(path)
@@ -163,7 +163,7 @@ def fit_m2(c: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, dict]:
 
 def par4_in_sample_score(pumps: np.ndarray, burst: np.ndarray,
                          phi:float, eta:float, gamma:float, tau:float) -> float:
-    """Official history-dependent policy, evaluated at posterior-mean individual params.
+    """Evaluate the Par4 policy at each participant's posterior mean.
 
     This is *in-sample* for all 30 balloons, not integrated posterior prediction
     nor leave-future-out scoring. Check fitted model source SHA before invocation.
@@ -202,8 +202,7 @@ def analyse(obs:dict, posterior:dict, *, strict_verified_totals:bool=True) -> tu
                            sum((person[i][block][1] for i in range(N_PEOPLE)), np.zeros(P_MAX,dtype=np.int64)))
         t_full,d_full = fit_m2(*totals['full'])
         t_train,d_train=fit_m2(*totals['train'])
-        # M1 is nested in M2 at beta=0, so a properly optimized training
-        # likelihood cannot be smaller than the saturated constant-q MLE.
+        # M2 reduces to M1 when beta is zero; its fitted likelihood must be at least as large.
         for label,t in (('full',t_full),('train',t_train)):
             cc,nn=totals[label]
             m2ll=bernoulli_score(cc,nn,expit(t[0]+t[1]*X))

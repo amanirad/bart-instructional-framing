@@ -5,7 +5,7 @@ from src.prediction.inputs import load_trials, file_sha256
 
 
 def stan_data(path, n_balloons, *, subject_ids=None):
-    """Use the study's processed coding: explosion=1 denotes a burst.
+    """Use explosion=1 for bursts and explosion=0 for cash-outs.
 
     The supplied file must already represent the intended condition and
     chronological training or full-session block. Do not reconstruct or

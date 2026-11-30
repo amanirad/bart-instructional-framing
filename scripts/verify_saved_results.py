@@ -1,4 +1,4 @@
-"""Reconcile selected numerical summaries with saved inputs; no fitting or simulation."""
+"""Check numerical summaries using saved inputs."""
 import csv
 import json
 import sys

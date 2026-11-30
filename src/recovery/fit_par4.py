@@ -1,4 +1,4 @@
-"""Recover Par4 parameters using the original official-wrapper configuration."""
+"""Fit Par4 to simulated data using hBayesDM."""
 from pathlib import Path
 import json
 import numpy as np

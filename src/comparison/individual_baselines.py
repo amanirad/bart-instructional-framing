@@ -1,4 +1,4 @@
-"""Individual baseline scores on the final corrected condition-specific inputs."""
+"""Individual baseline scores for each instruction condition."""
 import numpy as np
 import pandas as pd
 from src.models import baselines

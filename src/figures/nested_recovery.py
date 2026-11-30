@@ -39,7 +39,7 @@ def sha256(file):
     return digest.hexdigest()
 
 def read_checked(path):
-    """Check the added 60-balloon results against the source tables.
+    """Check the 60-balloon results against the source tables.
 
     The recorded 60-balloon correlations have four-decimal precision.
     """
