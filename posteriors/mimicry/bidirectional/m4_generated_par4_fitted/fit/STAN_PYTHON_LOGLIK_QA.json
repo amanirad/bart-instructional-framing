@@ -1,0 +1,5 @@
+{
+  "comparisons": 20,
+  "max_absolute_loglik_error": 2.1316282072803006e-14,
+  "validation": "same posterior draws / same observed histories"
+}

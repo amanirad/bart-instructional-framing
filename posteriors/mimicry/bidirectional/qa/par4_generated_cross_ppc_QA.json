@@ -1,0 +1,33 @@
+{
+  "balloon_period_metrics_outside_95": 0,
+  "episodes_streamed": 460800,
+  "limitations": [
+    "Rep01 only",
+    "Full30 in-sample PPC, no held-out selection",
+    "different M3/M4 generator cohorts",
+    "synthetic explosion threshold not verified as experiment"
+  ],
+  "mean_pumps_95_interval": [
+    34.57645833333333,
+    36.64666666666667
+  ],
+  "model_selection_performed": false,
+  "new_mcmc_fits": 0,
+  "numerical_cells_compared": 1107,
+  "observed_mean_pumps": 37.13611111111111,
+  "observed_total_bursts": 710,
+  "posterior_predictive_paths_verified": 256,
+  "predicted_mean_pumps": 35.59211588541667,
+  "predicted_total_bursts": 740.2421875,
+  "source_fit_job": "9450776",
+  "source_job": "9451365",
+  "source_manifest_hashes_verified": 11,
+  "source_tables_regenerated": 6,
+  "source_trajectory_sha256": "991cffab75c92d4e4a546ef38aac662903729043c4c75dc7da9fd81989e0c3a6",
+  "status": "G3_CROSS_PPC_INDEPENDENT_NUMERICAL_QA_PASS",
+  "subject_mean_pumps_outside_95": 0,
+  "total_bursts_95_interval": [
+    706.375,
+    779.0
+  ]
+}

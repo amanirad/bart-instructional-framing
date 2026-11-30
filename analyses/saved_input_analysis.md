@@ -1,6 +1,6 @@
 # Calculations from saved analysis inputs
 
-`scripts/replay_analysis.py` prepares numerical analyses using trial records and saved posterior samples. The checks described below reproduce selected numerical summaries and the main paired and crossover contrasts. The empirical posterior files are in `posteriors/empirical/`. Synthetic recovery and cross-fit calculations use their corresponding archived draws.
+`scripts/replay_analysis.py` prepares numerical analyses using trial records and saved posterior samples. The checks described below reproduce selected numerical summaries and the main paired and crossover contrasts. The empirical posterior files are in `posteriors/empirical/`. Synthetic recovery and cross-fit calculations use their corresponding archived draws. The two cross-fits and their stored predictive paths are in `posteriors/mimicry/bidirectional/`; see its README and file index for the original arrays, ordering and metadata.
 
 ## Numerical checks using the included data
 

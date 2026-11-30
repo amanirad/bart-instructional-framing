@@ -1,0 +1,125 @@
+{
+  "MCMC": {
+    "adapt_delta": 0.95,
+    "chains": 4,
+    "iter": 2000,
+    "max_treedepth": 12,
+    "seed": 2026111307,
+    "warmup": 1000
+  },
+  "author_approval": "NOT_GIVEN",
+  "diagnostics": {
+    "by_chain": [
+      {
+        "bfmi": 0.7343080782898253,
+        "chain": 1,
+        "divergences": 0,
+        "max_treedepth": 7,
+        "treedepth_hits": 0
+      },
+      {
+        "bfmi": 0.7087113367726416,
+        "chain": 2,
+        "divergences": 0,
+        "max_treedepth": 9,
+        "treedepth_hits": 0
+      },
+      {
+        "bfmi": 0.7473818778079134,
+        "chain": 3,
+        "divergences": 0,
+        "max_treedepth": 9,
+        "treedepth_hits": 0
+      },
+      {
+        "bfmi": 0.660367161277621,
+        "chain": 4,
+        "divergences": 0,
+        "max_treedepth": 9,
+        "treedepth_hits": 0
+      }
+    ],
+    "diagnostic_method": "arviz rank_rhat/bulk_ess/tail_ess; PyStan2 sampler_params",
+    "parameter": {
+      "mu_log_omega": {
+        "max_rank_rhat": 1.0038661778051,
+        "min_bulk_ess": 447.3201045045584,
+        "min_tail_ess": 856.4719958030203
+      },
+      "mu_log_tau": {
+        "max_rank_rhat": 1.003802117427256,
+        "min_bulk_ess": 1241.6056115872857,
+        "min_tail_ess": 1895.70580896829
+      },
+      "omega0": {
+        "max_rank_rhat": 1.0051440806339336,
+        "min_bulk_ess": 2054.8227227288817,
+        "min_tail_ess": 1944.9170263069243
+      },
+      "sigma_log_omega": {
+        "max_rank_rhat": 1.002930726448222,
+        "min_bulk_ess": 828.1242545310893,
+        "min_tail_ess": 1710.7777604730636
+      },
+      "sigma_log_tau": {
+        "max_rank_rhat": 1.0017751095684677,
+        "min_bulk_ess": 1439.091604320509,
+        "min_tail_ess": 2329.462739341304
+      },
+      "tau": {
+        "max_rank_rhat": 1.003381219899132,
+        "min_bulk_ess": 2009.91369741454,
+        "min_tail_ess": 1813.6753826819167
+      }
+    }
+  },
+  "environment": {
+    "executable": "historical_environment/hbdm/bin/python",
+    "packages": {
+      "arviz": "0.15.1",
+      "hbayesdm": "1.1.1",
+      "numpy": "1.22.4",
+      "pystan": "2.19.1.1",
+      "scipy": "1.10.1"
+    },
+    "python": "3.8.20"
+  },
+  "model_selection_status": "NOT_PERFORMED_FULL30_IN_SAMPLE_ONLY",
+  "posterior_archive_sha256": "b67939bc5c0da3de9794853cd298ddf09f828da3c6b4f1ca18a93c116b81c18d",
+  "problems": [],
+  "publication_package": "PENDING",
+  "real_data_used": false,
+  "reviewer_response": "R3; R2",
+  "sampler_params_sha256": "edb94c418a80e456ff7df07a4cc9b42d19fc1f8f0b944ecfa030feb5b2402e1c",
+  "slurm_job_id": "9450776",
+  "source": {
+    "N": 60,
+    "P": 129,
+    "T": 30,
+    "approved_g2_source_gate_sha256": "87ed876261fba7fb2c4473aa88615303e5bcd062cde6ecdc31269c5fe25fd3b7",
+    "comparison": "M3-generated Rep01 fitted with reduced M4 (off diagonal)",
+    "comparison_limitation": "Do not label wrong-model parameter estimates as recovery; cohort differs from M4 generator cohort",
+    "count": {
+      "bursts": 710,
+      "decisions": 67935,
+      "pumps": 66845
+    },
+    "design": "single full30 cross-model pilot; descriptive mimicry, not held-out selection",
+    "fitted_model": "reduced_M4_no_learning_hierarchical",
+    "fixed_cohort": "M3 ten independent paths share same 60 truths; not independent cohort draws",
+    "generating_model": "official_hbayesdm_bart_par4_v1.1.1",
+    "generator_csv_path": "posteriors/mimicry/bidirectional/par4_generated_m4_fitted/generator_input.csv",
+    "generator_csv_sha256": "25d93e03a65f298bae279613e5765e1b2fa04905e775be11a66f0d4525115c64",
+    "generator_self_fit_report_sha256": "8a3f578cef78e7057628e373496114c799d101c3013429ba07035ce9475de18d",
+    "original_m3_manifest_sha256": "15bcad7e9d9c9283cc551e6ec9b822c69a15b4c4fcc8f23f6014fdb848fa56d4",
+    "original_m3_stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+    "original_m4_stan_sha256": "35bc8289b28b27e71fccf336ab3edea8cdff9b9a73d60c9e642a5d887fbbaf6b",
+    "prior_distinction": "M4 omega0 hierarchy is moment-calibrated but NOT exact pushforward of M3 phi/gamma priors",
+    "reviewer_linkage": [
+      "R3",
+      "R2"
+    ],
+    "synthetic_task_assumption": "Uniform exogenous burst threshold 1..128; NOT verified actual task rule"
+  },
+  "status": "SAMPLER_QA_PASS"
+}

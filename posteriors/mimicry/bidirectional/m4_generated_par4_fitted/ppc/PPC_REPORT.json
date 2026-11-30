@@ -1,0 +1,27 @@
+{
+  "fit_job": "9452148",
+  "fitted_model": "M3",
+  "generator": "M4",
+  "generator_cohort": "M4 prior-consistent Rep01; distinct from M3-generated truth cohort",
+  "independent_chain_qa_job": "9454271",
+  "n_balloons": 30,
+  "n_ppc_paths": 256,
+  "n_subjects": 60,
+  "new_mcmc_fits": 0,
+  "predictive_selection": "NOT PERFORMED - Full30 posterior used",
+  "replicate": 1,
+  "self_fit_comparison": "G2 M4 own-fit Rep01 256 PPC paths",
+  "source_plan_sha256": "2dbf2f8d9625374c97e340a7b4fb16c61bc3813a595e0ba09e8160daca1f40b8",
+  "status": "G3_REVERSE_CROSS_PPC_GENERATED_AWAITING_INDEPENDENT_QA",
+  "status_publication": "PENDING INDEPENDENT QA, FIGURES, SUPPLEMENT, AUTHOR REVIEW",
+  "synthetic_episode_count": 460800,
+  "synthetic_threshold_rule_not_verified_as_actual_experiment": true,
+  "table_rows": {
+    "Table_G3_M4gen_M3fit_Rep01_Balloon_PPC.csv": 60,
+    "Table_G3_M4gen_M3fit_Rep01_Group_PPC.csv": 6,
+    "Table_G3_M4gen_M3fit_Rep01_Level_PPC.csv": 11,
+    "Table_G3_M4gen_M3fit_Rep01_Period_Bins.csv": 6,
+    "Table_G3_M4gen_M3fit_Rep01_Subject_PPC.csv": 120,
+    "Table_G3_M4gen_Rep01_Self_vs_Cross_PPC.csv": 6
+  }
+}

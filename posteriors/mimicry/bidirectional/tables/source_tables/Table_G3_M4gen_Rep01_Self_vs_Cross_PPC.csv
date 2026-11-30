@@ -1,0 +1,7 @@
+metric,observed,m4_self_fit_ppc_mean,m4_self_fit_ppc_q025,m4_self_fit_ppc_q975,m3_cross_fit_ppc_mean,m3_cross_fit_ppc_q025,m3_cross_fit_ppc_q975,note
+mean_pumps,2.08,2.0753276909722222,1.987638888888889,2.1614583333333335,2.0727191840277777,1.964513888888889,2.170902777777778,"Full30 descriptive PPC, not held-out model selection"
+total_pumps,3744,3735.58984375,3577.75,3890.625,3730.89453125,3536.125,3907.625,"Full30 descriptive PPC, not held-out model selection"
+total_bursts,33,30.12109375,21.0,39.0,29.28515625,20.0,39.625,"Full30 descriptive PPC, not held-out model selection"
+burst_rate,0.018333333333333333,0.016733940972222222,0.011666666666666667,0.021666666666666667,0.01626953125,0.011111111111111112,0.02201388888888889,"Full30 descriptive PPC, not held-out model selection"
+total_cashouts,1767,1769.87890625,1761.0,1779.0,1770.71484375,1760.375,1780.0,"Full30 descriptive PPC, not held-out model selection"
+mean_cashout_pumps,2.076400679117148,2.075981322246041,1.9857522896839785,2.157846347623115,2.072804507363866,1.9638713610419272,2.171858629108735,"Full30 descriptive PPC, not held-out model selection"

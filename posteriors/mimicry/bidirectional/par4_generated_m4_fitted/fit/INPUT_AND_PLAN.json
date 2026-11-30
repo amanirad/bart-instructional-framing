@@ -1,0 +1,61 @@
+{
+  "MCMC": {
+    "adapt_delta": 0.95,
+    "chains": 4,
+    "iter": 2000,
+    "max_treedepth": 12,
+    "seed": 2026111307,
+    "warmup": 1000
+  },
+  "author_approval": "PENDING",
+  "created_utc": "2026-11-13T15:45:02.732630+00:00",
+  "environment": {
+    "executable": "historical_environment/hbdm/bin/python",
+    "packages": {
+      "arviz": "0.15.1",
+      "hbayesdm": "1.1.1",
+      "numpy": "1.22.4",
+      "pystan": "2.19.1.1",
+      "scipy": "1.10.1"
+    },
+    "python": "3.8.20"
+  },
+  "off_diagonal": true,
+  "release": "NOT_AUTHORISED",
+  "slurm_ceiling": {
+    "cpu": 4,
+    "memory_gb": 24,
+    "walltime": "03:00:00"
+  },
+  "source": {
+    "N": 60,
+    "P": 129,
+    "T": 30,
+    "approved_g2_source_gate_sha256": "87ed876261fba7fb2c4473aa88615303e5bcd062cde6ecdc31269c5fe25fd3b7",
+    "comparison": "M3-generated Rep01 fitted with reduced M4 (off diagonal)",
+    "comparison_limitation": "Do not label wrong-model parameter estimates as recovery; cohort differs from M4 generator cohort",
+    "count": {
+      "bursts": 710,
+      "decisions": 67935,
+      "pumps": 66845
+    },
+    "design": "single full30 cross-model pilot; descriptive mimicry, not held-out selection",
+    "fitted_model": "reduced_M4_no_learning_hierarchical",
+    "fixed_cohort": "M3 ten independent paths share same 60 truths; not independent cohort draws",
+    "generating_model": "official_hbayesdm_bart_par4_v1.1.1",
+    "generator_csv_path": "posteriors/mimicry/bidirectional/par4_generated_m4_fitted/generator_input.csv",
+    "generator_csv_sha256": "25d93e03a65f298bae279613e5765e1b2fa04905e775be11a66f0d4525115c64",
+    "generator_self_fit_report_sha256": "8a3f578cef78e7057628e373496114c799d101c3013429ba07035ce9475de18d",
+    "original_m3_manifest_sha256": "15bcad7e9d9c9283cc551e6ec9b822c69a15b4c4fcc8f23f6014fdb848fa56d4",
+    "original_m3_stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+    "original_m4_stan_sha256": "35bc8289b28b27e71fccf336ab3edea8cdff9b9a73d60c9e642a5d887fbbaf6b",
+    "prior_distinction": "M4 omega0 hierarchy is moment-calibrated but NOT exact pushforward of M3 phi/gamma priors",
+    "reviewer_linkage": [
+      "R3",
+      "R2"
+    ],
+    "synthetic_task_assumption": "Uniform exogenous burst threshold 1..128; NOT verified actual task rule"
+  },
+  "staged_runner_zip_sha256": "dbf3b9092f94085ebcd30f87848d1f93384ecd968f4c379fa5d0b164e4cd0cb9",
+  "state": "ONE_G3_CROSS_FIT_PILOT_AWAITING_JOB"
+}

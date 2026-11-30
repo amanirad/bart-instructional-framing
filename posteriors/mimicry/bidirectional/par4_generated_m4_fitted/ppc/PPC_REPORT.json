@@ -1,0 +1,23 @@
+{
+  "baseline": "G2 M3 own-model Rep01 256-path PPC, original table SHA retained",
+  "fit_job": "9450776",
+  "n_balloons": 30,
+  "n_ppc_paths": 256,
+  "n_subjects": 60,
+  "new_mcmc_fits": 0,
+  "predictive_selection": "NOT PERFORMED - Full30 posterior used",
+  "replicate": 1,
+  "source_plan_sha256": "f147befbe035ab0c22a209c5da23f019126b8b65c6be701af9ba82f86e06c282",
+  "status": "G3_CROSS_PPC_GENERATED_AWAITING_INDEPENDENT_QA",
+  "status_publication": "PENDING INDEPENDENT QA, FIGURES, SUPPLEMENT, AUTHOR REVIEW",
+  "synthetic_episode_count": 460800,
+  "synthetic_threshold_rule_not_verified_as_actual_experiment": true,
+  "table_rows": {
+    "Table_G3_M3gen_M4fit_Rep01_Balloon_PPC.csv": 60,
+    "Table_G3_M3gen_M4fit_Rep01_Group_PPC.csv": 6,
+    "Table_G3_M3gen_M4fit_Rep01_Level_PPC.csv": 11,
+    "Table_G3_M3gen_M4fit_Rep01_Period_Bins.csv": 6,
+    "Table_G3_M3gen_M4fit_Rep01_Subject_PPC.csv": 120,
+    "Table_G3_M3gen_Rep01_Self_vs_Cross_PPC.csv": 6
+  }
+}

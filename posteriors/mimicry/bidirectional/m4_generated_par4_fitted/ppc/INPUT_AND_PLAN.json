@@ -1,0 +1,40 @@
+{
+  "chain_qa_report_sha256": "cde972fcdc4bba80da9bfd9de68c15b5f6cb98b646ea28c42a1c88aefd893165",
+  "cpu": 1,
+  "expected_episodes": 460800,
+  "fit_job": "9452148",
+  "fit_report_sha256": "048257caa931cee7b884cee9cde2a524242bd2669a2e492f8a8d553107b96d92",
+  "fitted_model": "M3",
+  "g2_approved_table_sha256": {
+    "Table_G2_balloon_index_ppc.csv": "3a7a7b76a5dd97a799c25fcd9d6ddd5260c1d995f66a26271ab1e1f998e51fda",
+    "Table_G2_group_ppc_by_replicate.csv": "5da9a83e782a0d7b5e0bf00f53bae9d2a3df26017655e9e65e8723a1f8f4c9a2",
+    "Table_G2_pump_index_ppc.csv": "8483e5ca31ea7f1cea72fe7fe38bd14bde537fd2e8438b1ae5d7c51d6a476966",
+    "Table_G2_source_descriptives.csv": "ee44c6ecb3b74fa1ce0e600df3c0cb3819a60937e34c0b6534ec7deb35b74eb1",
+    "Table_G2_subject_ppc_by_replicate.csv": "c20438b70bb4c29fb41d252f36595dcf3c8368fc697acd7d88cd6f0467d4cb30"
+  },
+  "g2_reference_sha256": "072fd09c15e3b523586086c487150ae6d8c47d1b1a2606dfdd88d560fd4481fa",
+  "m3_simulator_sha256": "826d003e3103c43e03f18f2dbcf86cd108ef28533c7613c74e84db803530b19e",
+  "m3_stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+  "method": "Full30 cross-generator PPC, not held-out model comparison",
+  "n_balloons_per_subject": 30,
+  "n_subjects": 60,
+  "posterior_chains": 4,
+  "posterior_draws": 2000,
+  "posterior_metadata_sha256": "9d93cdb0d2b69c85c32ea36b67f232203c6911bd7445fa6dfc3ad0e7955d0078",
+  "posterior_sha256": "30d0bd7474be3a248a717d7636484a15c4c11cdc6c1be3cd99f9bd71c257201c",
+  "ppc_paths": 256,
+  "qa_job": "9454271",
+  "ram_gb": 8,
+  "reviewer": [
+    "R3",
+    "R2"
+  ],
+  "runner_sha256": "91ffd4354b039bab58f4afc9b3ec70d500b8e4180bc1563aa1bb130ea16f2eb5",
+  "seed": 2026111401,
+  "source_csv_sha256": "9ba66b79757a32098d253ee8d80cdb92815eb0a7809ad97c4ed2e663b09fd783",
+  "source_generator": "M4",
+  "stage": "historical_project/publication_staging/mimicry/g3_m4generated_rep01_m3fit_cross_ppc_256_v1_2026_11_14",
+  "threshold_rule": "synthetic Uniform integer 1..128, not verified actual task",
+  "time_limit": "00:45:00",
+  "version": "v1_2026_11_14"
+}

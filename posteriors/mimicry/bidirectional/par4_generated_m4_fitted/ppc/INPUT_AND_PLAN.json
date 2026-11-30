@@ -1,0 +1,34 @@
+{
+  "cost": {
+    "cpu": 1,
+    "memory_gb": 8,
+    "walltime": "00:45:00"
+  },
+  "expected_ppc_balloons": 460800,
+  "fit_job_id": "9450776",
+  "fit_report_sha256": "e50aeb3d43261a6ca8be38c33e95e0980a581da9eeb74a71ce5adb23fcf7e862",
+  "flatnames_sha256": "6dbf42dd65e267d330da9735750ce85ac4c8d2b8d05cb8b1c3b3786d98ed7fee",
+  "generator_zip_sha256": "032df3259904a6279a6ccc9a254c4dfb5a238c883e1d0d7d1b72fcc9eb07c62d",
+  "n_balloons": 1800,
+  "posterior_paths": 256,
+  "posterior_sha256": "b67939bc5c0da3de9794853cd298ddf09f828da3c6b4f1ca18a93c116b81c18d",
+  "reviewer": [
+    "R3",
+    "R2"
+  ],
+  "runner_sha256": "edb468c8472c6efa5662c1ef24937caa1b010f2a666c1fc349932000e70d0412",
+  "science": "in-sample Full30 off-diagonal PPC; never claim held-out prediction",
+  "seed_root": 2026111308,
+  "source_cohorts": "Only M3-generated Rep01; own-model G2 M3 PPC is a reference",
+  "source_g2_ppc_fingerprints": {
+    "Table_G2_balloon_index_ppc.csv": "3a7a7b76a5dd97a799c25fcd9d6ddd5260c1d995f66a26271ab1e1f998e51fda",
+    "Table_G2_group_ppc_by_replicate.csv": "5da9a83e782a0d7b5e0bf00f53bae9d2a3df26017655e9e65e8723a1f8f4c9a2",
+    "Table_G2_pump_index_ppc.csv": "8483e5ca31ea7f1cea72fe7fe38bd14bde537fd2e8438b1ae5d7c51d6a476966",
+    "Table_G2_source_descriptives.csv": "ee44c6ecb3b74fa1ce0e600df3c0cb3819a60937e34c0b6534ec7deb35b74eb1",
+    "Table_G2_subject_ppc_by_replicate.csv": "c20438b70bb4c29fb41d252f36595dcf3c8368fc697acd7d88cd6f0467d4cb30"
+  },
+  "source_sha256": "25d93e03a65f298bae279613e5765e1b2fa04905e775be11a66f0d4525115c64",
+  "stage": "historical_project/publication_staging/mimicry/g3_m3generated_rep01_m4fit_cross_ppc_256_v1_2026_11_13",
+  "threshold": "Uniform integer 1..128; experimental threshold rule unverified",
+  "version": "v1"
+}

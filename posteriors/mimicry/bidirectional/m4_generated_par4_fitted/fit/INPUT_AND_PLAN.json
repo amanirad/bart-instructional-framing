@@ -1,0 +1,115 @@
+{
+  "compute_submission_approval": "FLAG_RECEIVED_ON_SUBMIT",
+  "created_utc": "2026-11-13T20:59:06.413721+00:00",
+  "environment": {
+    "executable": "historical_environment/hbdm/bin/python",
+    "packages": {
+      "arviz": "0.15.1",
+      "hbayesdm": "1.1.1",
+      "numpy": "1.22.4",
+      "pandas": "1.5.3",
+      "pystan": "2.19.1.1",
+      "scipy": "1.10.1"
+    },
+    "python": "3.8.20"
+  },
+  "official_settings": {
+    "adapt_delta": 0.95,
+    "inc_postpred": false,
+    "ind_pars": "mean",
+    "inits": "random",
+    "max_treedepth": 10,
+    "model_regressor": false,
+    "nchain": 4,
+    "ncore": 4,
+    "niter": 4000,
+    "nthin": 1,
+    "nwarmup": 2000,
+    "stepsize": 1,
+    "vb": false
+  },
+  "package_sha256": "34e3a0d5ed8caee3741dd40c48c93202fff9ac6df7023c61d1794cc88e0e126b",
+  "publication_package_author_approval": "PENDING",
+  "release": "NOT_AUTHORISED",
+  "seed_plan": {
+    "hmc_sampling": "official sm.sampling, seeded",
+    "hmc_seed": 2026111313,
+    "initialization": "official hBayesDM inits=random; PyStan seeded random initialization",
+    "seed_injection": "scoped PyStan StanModel.sampling method wrapper",
+    "vb_initialization": "NOT_PERFORMED; prior v1a failure preserved"
+  },
+  "selection_scope": "Full30 descriptive only; no 20/10 score",
+  "slurm_ceiling": {
+    "cpus": 4,
+    "memory_gb": 24,
+    "walltime": "03:00:00"
+  },
+  "source": {
+    "cohort_warning": "M3 and M4 generator cohorts differ; not a matched learning ablation",
+    "count": {
+      "bursts": 33,
+      "decisions": 5511,
+      "pumps": 3744
+    },
+    "data_release": "SYNTHETIC_ONLY_NOT_AUTHOR_RELEASED",
+    "eta_interpretation": "wrong-generator posterior; NO true M3 eta exists",
+    "fitted_model": "official_hbayesdm_bart_par4_1.1.1_unmodified",
+    "maximum_pump": 7,
+    "n_balloons_each": 30,
+    "n_subjects": 60,
+    "official_preprocessor": "historical_environment/hbdm/lib/python3.8/site-packages/hbayesdm/preprocess_funcs.py",
+    "official_preprocessor_P": 8,
+    "official_preprocessor_sha256": "e2a96dce4782bf8e62845d1bd2997f70f64b2d96118cef55b1449f1fe5cabd91",
+    "official_stan": "historical_environment/hbdm/lib/python3.8/site-packages/hbayesdm/common/stan_files/bart_par4.stan",
+    "official_stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+    "official_wrapper": "historical_environment/hbdm/lib/python3.8/site-packages/hbayesdm/models/_bart_par4.py",
+    "official_wrapper_sha256": "20daa3c7279b3e83f8e3c8d072da0a3327af4bd69a026322414949e62102c7c7",
+    "original_fit_runner": "historical_project/06_parameter_recovery/B_fixed_truth_replicates_10_v1/rep_01/official_hbayesdm_fit_n030_v1/run.py",
+    "original_fit_runner_sha256": "10ad704c0a82c487b165f7c5e363c37351399f5749ee4f85b7e90110bcee98df",
+    "previous_attempt": {
+      "failed_job_id": "9451947",
+      "failed_v1b_error": "No parameter mu_pr",
+      "failed_v1b_failure_sha256": "57123d8af72e02db642402d3111758318de4ec75d481e3e78dc1fbd7889959f1",
+      "failed_v1b_job_id": "9451975",
+      "failed_v1b_receipt_sha256": "cb38b14af05e29578f48b41b0a0f1f9462514f402351ad5eafe9e416c4df2b68",
+      "failed_v1b_stage": "historical_project/publication_staging/mimicry/g3_m4generated_rep01_m3fit_full30_official_pilot_v1b_2026_11_13",
+      "failure_sha256": "83b47a05748b87c79f6cb0b78054cf3a29e23908d9c8554db494ba619a3c3b87",
+      "failure_type": "VBInitializationFailed",
+      "original_attempt_stage": "historical_project/publication_staging/mimicry/g3_m4generated_rep01_m3fit_full30_official_pilot_v1a_2026_11_13",
+      "receipt_sha256": "3937e15e7eecefbaadd4611018cbf40e4cd51f3b68d03e450277ee2311b44b4c",
+      "repair_change": "v1c extraction uses only official retained variables; early posterior and sampler capture"
+    },
+    "prior": "unchanged official Par4 priors; NOT prior-equivalent to M4",
+    "purpose": "one reverse full30 cross-fit; Full30 in-sample mimicry, not prediction",
+    "reviewer": [
+      "R3",
+      "R2"
+    ],
+    "seed_hook_source": {
+      "hbayesdm_base_sha256": "a0feb55d960f8b45809090ba0f3e5b72408d5fa4d0d9a2e0996cc3fa127f24a8",
+      "hbayesdm_base_source": "historical_environment/hbdm/lib/python3.8/site-packages/hbayesdm/base.py",
+      "prior_9451947_VB_failed": true,
+      "pystan_model_sha256": "e4fc6be4b3f68891cf31cb2fa567609726a6f375e0011ffab88538e77db3ab82",
+      "pystan_model_source": "historical_environment/hbdm/lib/python3.8/site-packages/pystan/model.py",
+      "sampling_signature": "(self, data=None, pars=None, chains=4, iter=2000, warmup=None, thin=1, seed=None, init='random', sample_file=None, diagnostic_file=None, verbose=False, algorithm=None, control=None, n_jobs=-1, **kwargs)"
+    },
+    "seed_plan": {
+      "hmc_sampling": "official sm.sampling, seeded",
+      "hmc_seed": 2026111313,
+      "initialization": "official hBayesDM inits=random; PyStan seeded random initialization",
+      "seed_injection": "scoped PyStan StanModel.sampling method wrapper",
+      "vb_initialization": "NOT_PERFORMED; prior v1a failure preserved"
+    },
+    "source_csv": "posteriors/mimicry/bidirectional/m4_generated_par4_fitted/generator_input.csv",
+    "source_csv_sha256": "9ba66b79757a32098d253ee8d80cdb92815eb0a7809ad97c4ed2e663b09fd783",
+    "source_fit_report": "historical_project/publication_staging/recovery/m4_g1_prior_consistent_fit_pilot_v1_2026_11_12/PRIVATE_FULL_PROVENANCE/FIT_PILOT_REPORT.json",
+    "source_fit_report_sha256": "89086f71a4026c96af79144a8998f09b08a6a4b75df68da623c45daf0831d942",
+    "source_gate_sha256": "87ed876261fba7fb2c4473aa88615303e5bcd062cde6ecdc31269c5fe25fd3b7",
+    "source_generator": "M4 no-learning prior-consistent cohort, Rep01",
+    "task_assumption": "Synthetic Uniform threshold 1..128; NOT verified original experiment",
+    "total_balloons": 1800
+  },
+  "source_csv_sha256": "9ba66b79757a32098d253ee8d80cdb92815eb0a7809ad97c4ed2e663b09fd783",
+  "source_file_reuse": "original files immutable; model untouched",
+  "status": "ONE_REVERSE_M3_PILOT_V1D_SUBMISSION_FLAG_RECEIVED"
+}

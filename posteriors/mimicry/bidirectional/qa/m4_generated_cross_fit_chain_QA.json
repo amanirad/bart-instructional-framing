@@ -1,0 +1,20 @@
+{
+  "independent_hmc_chains": 4,
+  "independent_parameter_groups": 9,
+  "independent_scalar_parameter_columns": 248,
+  "job_id": "9454271",
+  "largest_independent_rhat": 1.0028908973319506,
+  "model_selection": "NOT_PERFORMED",
+  "native_csv_full_sha_verified": 4,
+  "publication_package": "PENDING",
+  "reruns_or_new_mcmc": 0,
+  "smallest_independent_bfmi": 0.8021750053593901,
+  "smallest_independent_bulk_ess": 1268.7617512462525,
+  "smallest_independent_tail_ess": 3281.786015143605,
+  "source_fit_untouched": true,
+  "source_job_id": "9452148",
+  "source_manifest_hashes_verified": 23,
+  "source_manifest_sha256": "e8e29e0ac17f3bed6ab0c1cbd4294ccc83929902b0e932f1e22ca6ca3cf84e59",
+  "source_report_sha256": "048257caa931cee7b884cee9cde2a524242bd2669a2e492f8a8d553107b96d92",
+  "status": "G3_REVERSE_INDEPENDENT_CHAIN_AND_FULL_SOURCE_SHA_PASS"
+}

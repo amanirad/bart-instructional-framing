@@ -13,5 +13,5 @@ E,R3,M4 recovery,src/recovery/fixed_target_summary.py,Source transferred; comple
 E,R3,Nested lengths,src/recovery/archive_summary.py;provenance/nested_fit_settings.csv,Nine diagnostic audit rows checked,Original nested inputs and saved draws supplied; N60 validation receipt; runner and execution check pending
 E,R3,Composites and local information,src/recovery/observed_state.py,100 local information rows verified,Par4 recovery posterior arrays and reports supplied; execution check
 F,R1-R3,Own-generator checks,src/posterior_predictive/own_generator.py;src/posterior_predictive/own_generator_summary.py,132 summary rows verified; no new predictive simulation,Par4 and M4 recovery posterior arrays and metadata supplied; predictive execution check
-G,R3,Cross-model mimicry,src/mimicry,266 summary rows verified; no new predictive simulation,Original cross-fit draws and named summary files; full replay
+G,R3,Cross-model mimicry,src/mimicry,266 summary rows verified; no new predictive simulation,Original cross-fit draws and sampler records supplied; selected PPC indices and trajectories supplied; full replay execution check pending
 A-G,E-R6,Publication materials,src/figures;results/publication_tables,Final artwork and tables preserved,Four missing figure generators; four changed layouts; full table-generation mapping

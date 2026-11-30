@@ -1,0 +1,7 @@
+metric,observed,m3_self_fit_ppc_mean,m3_self_fit_ppc_q025,m3_self_fit_ppc_q975,m4_cross_fit_ppc_mean,m4_cross_fit_ppc_q025,m4_cross_fit_ppc_q975,note
+mean_pumps,37.13611111111111,34.57438585069444,32.52777777777778,36.26819444444445,35.592115885416675,34.57645833333333,36.64666666666667,"descriptive, full30 in-sample PPC; not a model-selection statistic"
+total_pumps,66845,62233.89453125,58550.0,65282.75,64065.80859375,62237.625,65964.0,"descriptive, full30 in-sample PPC; not a model-selection statistic"
+total_bursts,710,713.671875,691.75,738.0,740.2421875,706.375,779.0,"descriptive, full30 in-sample PPC; not a model-selection statistic"
+burst_rate,0.39444444444444443,0.396484375,0.38430555555555557,0.41,0.41124565972222227,0.39243055555555556,0.43277777777777776,"descriptive, full30 in-sample PPC; not a model-selection statistic"
+total_cashouts,1090,1086.328125,1062.0,1108.25,1059.7578125,1021.0,1093.625,"descriptive, full30 in-sample PPC; not a model-selection statistic"
+mean_cashout_pumps,32.45504587155963,29.975931554347802,27.816847895951025,31.87407665021823,30.925107900268898,29.5538756127451,32.20942334392415,"descriptive, full30 in-sample PPC; not a model-selection statistic"
