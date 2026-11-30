@@ -1,0 +1,43 @@
+{
+  "correlation_values_recomputed": {
+    "eta": 0.7549338327913983,
+    "gam": 0.8464030357028396,
+    "phi": 0.5972827772030954,
+    "tau": 0.9173067839879883
+  },
+  "does_not_assert_original_fit_validity": true,
+  "files": {
+    "individual_posterior_draws.npz": {
+      "bytes": 14091022,
+      "path": "posteriors/recovery/nested/n060/individual_posterior_draws.npz",
+      "sha256": "f7448f91b7459cb8f31ab031c7c2c91e74f0155e15f3570e7885dd15181ce8e2"
+    },
+    "parameter_diagnostics.csv": {
+      "bytes": 51400,
+      "path": "posteriors/recovery/nested/n060/parameter_diagnostics.csv",
+      "sha256": "56d117c2400b84a527f9c2d1e9c9128799129ff67fea153053d78962e4f34edd"
+    },
+    "true_parameters.csv": {
+      "bytes": 4951,
+      "path": "posteriors/recovery/nested/inputs/true_parameters.csv",
+      "sha256": "bf1fab5748f99329dd93a98fb1e680d8a349d37aa18283ce92bd5b2ce4576471"
+    }
+  },
+  "four_decimal_terminal_values": {
+    "eta": 0.7549,
+    "gam": 0.8464,
+    "phi": 0.5973,
+    "tau": 0.9173
+  },
+  "kind": "original 60-balloon stored NPZ Pearson correlation comparison",
+  "known_original_failure": "Stan/Python likelihood-check discrepancy 422.040414; Rhat>1.01; final report absent",
+  "max_rhat_from_diagnostics_csv": 1.0117425445850132,
+  "original_receipt_sha256": "36d419c67d062b08675a163f863121ae089638e49c1270a0cf2fc82b76cdca84",
+  "posterior_keys": [
+    "phi",
+    "eta",
+    "gam",
+    "tau"
+  ],
+  "verification_status": "ORIGINAL_SAVED_POSTERIOR_RECOVERY_R_CONFIRMED"
+}

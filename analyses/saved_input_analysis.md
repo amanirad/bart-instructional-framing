@@ -53,7 +53,7 @@ Full-session M3 and M4 likelihood arrays have 1,000 iterations by four chains, w
 
 ## Nested-length recovery
 
-The nested-length analysis is exploratory. `provenance/nested_fit_settings.csv` records the sampling settings and hashes of the original nine fitting scripts. The diagnostic tables report the fit outcomes for each length. The 60-balloon runner evaluated its independent likelihood on the full 200-balloon trajectory; this point remains exploratory and its available diagnostic summary has limited precision. The saved-result checks include the nine nested diagnostic records. Exact replay requires the original nested-study inputs and runner.
+The nested-length analysis is exploratory. `provenance/nested_fit_settings.csv` records the sampling settings and hashes of the original nine fitting scripts. The diagnostic tables report the fit outcomes for each length. The 60-balloon runner evaluated its independent likelihood on the full 200-balloon trajectory; this point remains exploratory and its available diagnostic summary has limited precision. The saved-result checks include the nine nested diagnostic records. The original nested-study inputs, saved posterior draws and available fit records are supplied in `posteriors/recovery/nested/`. The original N60 fit has a validation receipt and diagnostic table. Exact fitting replay requires the nested runner and sampler environment.
 
 ## Remaining inputs and code
 

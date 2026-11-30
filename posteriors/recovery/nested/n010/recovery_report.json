@@ -1,0 +1,94 @@
+{
+  "status": "DIAGNOSTICS_PASS",
+  "model": "official_hbayesdm_bart_par4_v1.1.1",
+  "stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+  "wrapper_sha256": "20daa3c7279b3e83f8e3c8d072da0a3327af4bd69a026322414949e62102c7c7",
+  "input_sha256": "52b81e8703b96053f2b05e89ab19e5da720937e7da836f07b6a180747daa4c4e",
+  "settings": {
+    "niter": 4000,
+    "nwarmup": 2000,
+    "nchain": 4,
+    "ncore": 4,
+    "nthin": 1,
+    "inits": "vb",
+    "ind_pars": "mean",
+    "model_regressor": false,
+    "vb": false,
+    "inc_postpred": false,
+    "adapt_delta": 0.95,
+    "stepsize": 1,
+    "max_treedepth": 10
+  },
+  "elapsed_seconds": 1848.1598371380242,
+  "divergences": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "treedepth_hits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "bfmi": [
+    0.7794388991498588,
+    0.7689802721723353,
+    0.7181918612492793,
+    0.7823243875166032
+  ],
+  "max_rhat": 1.0075219222640321,
+  "min_ess": 511.7742012084335,
+  "max_stan_python_loglik_error": 2.184918912462308e-13,
+  "recovery": [
+    {
+      "parameter": "phi",
+      "pearson_r": 0.3081291760068969,
+      "spearman_rho": 0.43239788830230624,
+      "regression_slope": 1.2675240101779617,
+      "regression_intercept": -0.2755838840494476,
+      "bias": -0.01144196711049948,
+      "mae": 0.013225678768074655,
+      "rmse": 0.02142725654829593,
+      "predictive_R2": -20.524357313380534,
+      "credible_interval_coverage95": 0.9166666666666666
+    },
+    {
+      "parameter": "eta",
+      "pearson_r": 0.5758743415030706,
+      "spearman_rho": 0.5274242845234788,
+      "regression_slope": 0.11174170965439424,
+      "regression_intercept": 0.00193967503329636,
+      "bias": -0.0003034210385325365,
+      "mae": 0.0011457504545663566,
+      "rmse": 0.001414411533722901,
+      "predictive_R2": 0.14655773943813333,
+      "credible_interval_coverage95": 0.8166666666666667
+    },
+    {
+      "parameter": "gam",
+      "pearson_r": 0.6450669391349184,
+      "spearman_rho": 0.6965268130036123,
+      "regression_slope": 0.44837504887216556,
+      "regression_intercept": 0.7435689799256313,
+      "bias": 0.21219287508275259,
+      "mae": 0.3505836238633097,
+      "rmse": 0.4381235019629438,
+      "predictive_R2": 0.23390956223777026,
+      "credible_interval_coverage95": 0.8833333333333333
+    },
+    {
+      "parameter": "tau",
+      "pearson_r": 0.5388951342827415,
+      "spearman_rho": 0.5889969435954433,
+      "regression_slope": 0.2924320797076228,
+      "regression_intercept": 0.08558845236613967,
+      "bias": -0.004264044671590335,
+      "mae": 0.05065374988541163,
+      "rmse": 0.060373325737483066,
+      "predictive_R2": 0.2868363778334694,
+      "credible_interval_coverage95": 0.85
+    }
+  ]
+}

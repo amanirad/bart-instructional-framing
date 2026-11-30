@@ -17,4 +17,4 @@ The archived arrays support conditional scoring and posterior predictive analyse
 
 ## Parameter recovery
 
-The [Par4 recovery archive](recovery/par4/README.md) contains the ten 30-balloon fits, their original permuted individual draws and numerical fit reports. Its file index links each fit to the corresponding synthetic input. The [fixed-target recovery archive](recovery/fixed_target/README.md) supplies the ten original chain arrays, scalar labels, Stan inputs, scientific fit reports and recovery tables.
+The [Par4 recovery archive](recovery/par4/README.md) contains the ten 30-balloon fits, their original permuted individual draws and numerical fit reports. Its file index links each fit to the corresponding synthetic input. The [fixed-target recovery archive](recovery/fixed_target/README.md) supplies the ten original chain arrays, scalar labels, Stan inputs, scientific fit reports and recovery tables. The [exploratory nested-length archive](recovery/nested/README.md) includes all ten available posterior arrays, the distinct nested trajectories and diagnostic records.

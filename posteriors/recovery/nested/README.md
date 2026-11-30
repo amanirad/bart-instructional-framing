@@ -1,0 +1,15 @@
+# Exploratory nested-length Par4 recovery
+
+The study uses one 200-balloon synthetic trajectory for each of 60 fixed generating vectors. The nine shorter or equal-length datasets are exact prefixes of these trajectories. The original simulation seed is 202610191330. The simulation assumes independent discrete uniform burst thresholds on integers 1–128. The generating vectors are the same as in the ten-replication Par4 study, but this nested trajectory set is distinct from its ten independent realizations.
+
+## Data and saved fits
+
+`inputs/` contains the original generating parameters, complete trajectories, nine fitting inputs and simulation manifest. The directories `n010` through `n200` contain the original nine fits. `n015_sensitivity/` contains the additional 15-balloon sensitivity fit. Its results remain separate from the original length comparison.
+
+Each posterior NPZ contains the original permuted joint arrays `phi`, `eta`, `gam` and `tau` (draw, synthetic participant). The original fits retain 8,000 draws each; the N15 sensitivity fit retains 12,000. Load with `numpy.load(path, allow_pickle=False)`. The original draw order and float64 precision are preserved. The companion CSVs retain the recorded diagnostic and recovery summaries. `FILE_INDEX.csv` links each fit to its input and the recorded diagnostic status, with source runner hashes for provenance.
+
+## Interpretation and diagnostic limitations
+
+The original N10, N20, N30 and N40 fits passed the recorded diagnostic screens. N15, N100, N150 and N200 and the N15 sensitivity fit require diagnostic review. The original N60 fit has an incomplete final report because its independent likelihood check used the full 200-balloon trajectory rather than the fitting prefix. Its maximum recorded R-hat is 1.0117425445850132. `n060/source_validation.json` preserves the independent verification of the saved posterior correlations and the known likelihood-check failure, with repository-relative paths. No complete recovery report or original individual recovery table was produced for this fit. A further N60 refit attempt retained a runner and execution log; no posterior was present in the audited directory. The full nested-length comparison remains exploratory.
+
+The nine available complete fits were checked against the saved individual posterior means and equal-tail intervals, recovery correlations, and diagnostic extrema. The N60 posterior and its correlations were checked against its historical validation receipt. Its historical posterior SHA-256 is available. For the other nine posterior files, the release index records the digest computed during the source audit and the agreement with hash-pinned numerical tables; independent historical posterior digests were unavailable in the reviewed records. The original source runners and execution logs remain in the private provenance archive. See `analyses/recovery_and_predictive_checks.md` for analysis context. `SHA256SUMS` lists every file in this directory except itself.

@@ -1,0 +1,75 @@
+{
+  "experiment": "B_PARK_STYLE_NESTED_200_V1",
+  "model": "official_hbayesdm_bart_par4",
+  "parameter_source": "Same true parameters as the initial B_park_style_independent_pilot_v1",
+  "simulation_seed": 202610191330,
+  "participants": 60,
+  "maximum_balloons": 200,
+  "balloon_counts": [
+    10,
+    15,
+    20,
+    30,
+    40,
+    60,
+    100,
+    150,
+    200
+  ],
+  "cap": 128,
+  "objective_threshold_rule": "Independent discrete uniform threshold from 1 through 128 per balloon",
+  "threshold_rule_limitation": "Original experimental task code has not yet independently confirmed this rule",
+  "design": "One 200-balloon trajectory per participant; each smaller dataset is an exact prefix",
+  "truth_sha256": "bf1fab5748f99329dd93a98fb1e680d8a349d37aa18283ce92bd5b2ce4576471",
+  "simulator_sha256": "826d003e3103c43e03f18f2dbcf86cd108ef28533c7613c74e84db803530b19e",
+  "official_stan_sha256": "c1c0e08474d04cdf6e939034322361fe657f1f7a0c2c60d21e7836a1feecb447",
+  "max_likelihood_discrepancy": 3.069544618483633e-12,
+  "datasets": {
+    "10": {
+      "file": "bart_par4_n010.csv",
+      "sha256": "52b81e8703b96053f2b05e89ab19e5da720937e7da836f07b6a180747daa4c4e",
+      "rows": 600
+    },
+    "15": {
+      "file": "bart_par4_n015.csv",
+      "sha256": "c6f0074f33ad06d97cc8c800afdc5b63e1052c0205e6822ceed04508cab3a66f",
+      "rows": 900
+    },
+    "20": {
+      "file": "bart_par4_n020.csv",
+      "sha256": "73cace08dbe9678addae82fad7c85dbdd8cd142f29846394df73d3c27da84365",
+      "rows": 1200
+    },
+    "30": {
+      "file": "bart_par4_n030.csv",
+      "sha256": "6e44463bb2787e83ff2f9e8c651cd6c4896671134d70e4e2d9a21ad2c6280876",
+      "rows": 1800
+    },
+    "40": {
+      "file": "bart_par4_n040.csv",
+      "sha256": "67544db1978e58b601a5c37b5d4a0ee99347470f6dbde6c39e2cccbe15f05353",
+      "rows": 2400
+    },
+    "60": {
+      "file": "bart_par4_n060.csv",
+      "sha256": "f9bbd79b9f07551928434a5d8fa458b895b103a76a8b992c79f61191d11d8c76",
+      "rows": 3600
+    },
+    "100": {
+      "file": "bart_par4_n100.csv",
+      "sha256": "6533584e5f020eb946be2e8e91bd67b11e692f36b9cf6664e0ade086a2647ec5",
+      "rows": 6000
+    },
+    "150": {
+      "file": "bart_par4_n150.csv",
+      "sha256": "f0c9fded0f63a100df146aff7a50087558e135a964386e07d147e7b3e3e24b3b",
+      "rows": 9000
+    },
+    "200": {
+      "file": "bart_par4_n200.csv",
+      "sha256": "69de8504dfa2a65c833f30996a7348574685c3f3ed3175ca3b99bb172b1bdb24",
+      "rows": 12000
+    }
+  },
+  "mcmc_executed": false
+}
