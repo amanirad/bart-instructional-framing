@@ -8,7 +8,7 @@ Each direction contains the exact fitting input, posterior and sampler NPZ files
 
 The Par4-generated, M4-fitted archive contains 4,000 joint draws in a (1000, 4, 2105) array. The M4-generated, Par4-fitted archive contains 8,000 joint draws in a (2000, 4, 309) array of selected official variables. The axes are iteration, chain and scalar parameter. Load NPZ files with `numpy.load(path, allow_pickle=False)`. Each PPC contains 256 paths (460,800 episodes). Use the corresponding plan and parameter labels to interpret the draw indices.
 
-`tables/` contains the two-way comparison, pointwise coverage and source tables. Own-generator trajectories are available in the [G2 archive](../../own_generator/README.md). `qa/` contains three independent validation reports. `FILE_INDEX.csv` maps the source files to the release files and records both checksums. Historical path aliases identify the original computational locations. The original manifests and native chain CSVs are retained in the study archive. `SHA256SUMS` covers the files in this directory.
+`tables/` contains the two-way comparison, pointwise coverage and source tables. Own-generator trajectories are available in the [G2 archive](../../own_generator/README.md). `qa/` contains three independent validation reports. `FILE_INDEX.csv` links the files to their sources and records their checksums. `SHA256SUMS` covers the files in this directory.
 
 ## Results
 

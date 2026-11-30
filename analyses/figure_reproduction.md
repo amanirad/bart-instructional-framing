@@ -1,6 +1,6 @@
 # Figures
 
-The publication directory contains all 28 manuscript and supplementary figures in PNG, PDF and SVG formats. Figure 3 and Figures D1, E5 and E6 contain raster artwork in their PDF and SVG versions.
+The publication directory contains all 28 manuscript and supplementary figures in PNG, PDF and SVG formats. The PDF and SVG files for Figures 3, D1, E5 and E6 use embedded raster artwork.
 
 Run the figure builders from the repository root:
 

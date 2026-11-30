@@ -8,7 +8,7 @@ Run `python scripts/verify_saved_results.py` from the repository root. This calc
 
 ## Inputs to the analysis driver
 
-An input receipt is a JSON object containing `analysis` and `inputs`. Each entry in `inputs` contains `path` (absolute or relative to the receipt) and the SHA-256 of the approved file. For example, save the following receipt in the repository root:
+An input receipt is a JSON file with an analysis name and its input files. Give the path and SHA-256 checksum for each input. For example, save the following receipt in the repository root:
 
 ```json
 {
@@ -19,7 +19,7 @@ An input receipt is a JSON object containing `analysis` and `inputs`. Each entry
 }
 ```
 
-Use the digest from the study's file inventory to establish the source of each input. For recovery and own-generator analyses the receipt also includes `replicate` (1–10). For session-order sensitivity calculations set `include_sensitivity` to `true` to request the original stratified bootstrap, permutation and clustered regression calculations. The preflight command is:
+Use the checksums in the file inventory. For recovery and own-generator analyses the receipt also includes `replicate` (1–10). For session-order sensitivity calculations set `include_sensitivity` to `true` to request the original stratified bootstrap, permutation and clustered regression calculations. The preflight command is:
 
 ```bash
 python scripts/replay_analysis.py behavior --receipt /path/to/receipt.json --output outputs/behavior
@@ -47,7 +47,7 @@ The command checks the input files and their checksums. Add `--execute` to run t
 
 The experimental trial records use `outcome_raw=0` for bursts and `outcome_raw=1` for cashouts; the model input uses `explosion=1` for bursts. The condition-specific fitting inputs retain the original model indices, 1–60 for A and 61–120 for B. The temporal prediction adapter accepts a normalized linked cohort and therefore requires a separate, verified mapping. The session sequence is provided in `data/empirical/session_order.csv`. The receipt may alternatively specify `workbook` for the checksum-pinned original source in a controlled archive.
 
-The individual M2 model uses a normal-prior MAP estimate and `(pump_index - 25)/25`. The condition-pooled M2 model uses maximum likelihood and `(pump_index - 64.5)/64`. The two baselines have distinct parameterizations. Full-session plug-in scores and integrated hierarchical leave-in scores describe separate estimands. The matched temporal analysis retains its own baseline definitions and conditional uncertainty intervals. The A Par4 training fit failed the strict HMC screen, so its predictive score is exploratory.
+The individual M2 model uses a normal-prior MAP estimate and `(pump_index - 25)/25`. The condition-pooled M2 model uses maximum likelihood and `(pump_index - 64.5)/64`. The full-session comparisons report plug-in scores and posterior-integrated scores separately. The matched temporal analysis retains its own baseline definitions and conditional uncertainty intervals. The condition A Par4 training fit exceeded the tree-depth criterion. Its predictive score is exploratory.
 
 Full-session M3 and M4 likelihood arrays have 1,000 iterations by four chains, with respectively 309 and 2,105 named scalar columns. The real Par4 PPC uses 4,000 permuted draws per condition. Synthetic Par4 recovery and own-generator calculations use 8,000 permuted draws; the cross-fit uses 2,000 iterations by four chains. M4 predictive calculations use 1,000 iterations by four chains. Selection of joint draws must retain the original ordering. The adapters verify shapes, parameter names and support. The empirical file index and fitting settings provide the source digests and diagnostic status; synthetic-fit workflows use their corresponding archive records.
 

@@ -4,9 +4,9 @@ This archive accompanies Appendix F. M3 denotes Par4 (hBayesDM 1.1.1), and M4 de
 
 ## Files
 
-Each `rep_XX/` directory contains the original M3 and M4 compressed trajectory CSVs, their zero-based posterior draw indices and the source posterior checksums. The fitting datasets and posterior arrays are in [data/synthetic](../../data/synthetic/) and [posteriors/recovery](../recovery/). The source plan maps the fitting inputs and posterior locations to the repository. Fit-report aliases retain the historical report digests; the published reports may use different path strings.
+Each `rep_XX/` directory contains the original M3 and M4 compressed trajectory CSVs, their zero-based posterior draw indices and the source posterior checksums. The fitting datasets and posterior arrays are in [data/synthetic](../../data/synthetic/) and [posteriors/recovery](../recovery/). The source plan links each predictive simulation to its fitting data and posterior samples. Report checksums refer to the original fitting reports.
 
-`FILE_INDEX.csv` records the source and release checksums, including the five [predictive tables](../../results/own_generator/predictive_checks/). The original runner, launcher and completion manifest are retained in the study archive. The independent validation records are in [provenance](../../provenance/own_generator_validation.json). `SHA256SUMS` lists the checksums of this directory's contents.
+`FILE_INDEX.csv` records the source and release checksums, including the five [predictive tables](../../results/own_generator/predictive_checks/). The independent validation records are in [provenance](../../provenance/own_generator_validation.json). `SHA256SUMS` lists the checksums of this directory's contents.
 
 ## Results
 
