@@ -1,0 +1,6 @@
+{
+  "m3_posterior_sha256": "2d60501117b6f1bf7fe638c065b7d51277c877617cc605b22d9d0fd3c6ab87ed",
+  "m4_posterior_sha256": "a0303e6624a04e95f65da51069f028c473bafac8bca20b69f7cb978035ce11bc",
+  "note": "All posterior bytes SHA-256-verified on compute node, not on login-node preflight.",
+  "replicate": 9
+}

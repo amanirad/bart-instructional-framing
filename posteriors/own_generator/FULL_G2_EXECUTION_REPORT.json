@@ -1,0 +1,27 @@
+{
+  "models": [
+    "M3",
+    "M4"
+  ],
+  "n_replicates": 10,
+  "new_mcmc_fits": 0,
+  "ppc_paths_per_replicate_model": 256,
+  "publication_status": "PENDING NUMERICAL QA, FIGURES, SUPPLEMENT AND AUTHOR REVIEW",
+  "real_task_explosion_rule": "not verified",
+  "reviewers": [
+    "R2",
+    "R3"
+  ],
+  "source_cohorts": "different M3 historical vs M4 prior-consistent cohorts",
+  "started_source_plan_sha256": "e568bb347675cfbf31283f368ec8b6960e71e6b67a7cad3a9480d4bb9759be04",
+  "status": "FULL_G2_GENERATION_COMPLETE_AWAITING_INDEPENDENT_QA",
+  "synthetic_episode_count": 9216000,
+  "table_rows": {
+    "Table_G2_balloon_index_ppc.csv": 1200,
+    "Table_G2_group_ppc_by_replicate.csv": 120,
+    "Table_G2_pump_index_ppc.csv": 220,
+    "Table_G2_source_descriptives.csv": 20,
+    "Table_G2_subject_ppc_by_replicate.csv": 2400
+  },
+  "version": "v1_2026_11_13"
+}

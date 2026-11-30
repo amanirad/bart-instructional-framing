@@ -8,7 +8,7 @@ We use fixed generating parameters for 60 synthetic participants per model and t
 
 `src/posterior_predictive/real_data.py` uses observed pumps and bursts together with the permuted full-session Par4 posteriors. We simulate 500 joint draws per condition. Conditional action calibration uses observed decision opportunities. The predictive simulations assume a discrete uniform burst threshold on integers 1–128.
 
-`src/posterior_predictive/own_generator.py` generates 256 paths for each model and replication. The input arrays contain 8,000 permuted M3 draws or 1,000 retained draws in each of four M4 chains.
+`src/posterior_predictive/own_generator.py` generates 256 paths for each model and replication. The input arrays contain 8,000 permuted M3 draws or 1,000 retained draws in each of four M4 chains. The original paths, selected indices and source receipts are supplied in `posteriors/own_generator/`. All five original PPC tables were checked against the stored trajectories across 3,960 rows. Exact executable replay remains to be checked.
 
 ## Cross-model mimicry
 
