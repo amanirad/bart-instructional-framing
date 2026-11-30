@@ -1,4 +1,4 @@
-"""Verify source identity, posterior indexing and the fitting input contract."""
+"""Test model source checksums, posterior indexing and fitting inputs."""
 import hashlib
 import tempfile
 import unittest

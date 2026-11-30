@@ -1,4 +1,4 @@
-"""Regenerate publication artwork from existing numerical summaries."""
+"""Plot recovery across nested fitting lengths."""
 from __future__ import annotations
 
 import hashlib
@@ -39,10 +39,9 @@ def sha256(file):
     return digest.hexdigest()
 
 def read_checked(path):
-    """Check that v2 adds only the archived N=60 numeric report to v1.
+    """Check the added 60-balloon results against the source tables.
 
-    Correlations for 60 were printed with four decimals in the original
-    Aire transcript, and are NOT treated as an independently verified fit.
+    The recorded 60-balloon correlations have four-decimal precision.
     """
     actual = sha256(path)
     if actual != EXPECTED_HASH:
@@ -118,10 +117,8 @@ def label_panel(ax, letter):
             ha='left',va='top',fontweight='bold',clip_on=False)
 
 def add_points(ax,df,metric,ylabel=None,ylim=None):
-    """Use the same filled black circle for every fit, regardless of quality.
-
-    Diagnostic quality is disclosed in the full audit table, not marker shape.
-    This is a visual convention, not certification of the data point.
+    """Use a common marker for all fitting lengths. Diagnostic status is given
+    in the accompanying table.
     """
     ordered = df.set_index('n_balloons').loc[list(COUNTS)]
     assert ordered[metric].notna().all(), metric

@@ -1,4 +1,4 @@
-"""Regenerate publication artwork from existing numerical summaries."""
+"""Plot parameter recovery errors."""
 from __future__ import annotations
 
 import csv

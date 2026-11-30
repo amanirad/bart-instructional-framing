@@ -1,4 +1,4 @@
-"""Rebuild publication figures from archived numerical tables."""
+"""Plot cross-model behavioral correspondence."""
 import csv
 import hashlib
 import math
@@ -123,7 +123,7 @@ def validate_balloon(rows, generator, fitted, metric):
             'statistics': descriptive_pair(obs, pred)}
 
 def validate_levels(rows, generator, fitted):
-    """Drop unobserved exposures rather than turning missing levels into zeros."""
+    """Keep pump levels with observed decision opportunities."""
     import numpy as np
     selected = sorted(rows, key=lambda v: int(v['level']))
     assert len(selected) == 11
@@ -148,7 +148,7 @@ def validate_levels(rows, generator, fitted):
             'statistics': descriptive_pair(obs, pred)}
 
 def figure_theme():
-    """Use approved G3.4–G3.6 v2 fonts, weights, and palette consistently."""
+    """Set typography and colors."""
     import matplotlib as mpl
     mpl.use('Agg',force=True)
     from matplotlib import pyplot as plt
@@ -177,7 +177,7 @@ def clean_axes(ax,grid_axis='y'):
     ax.tick_params(which='both',direction='out',pad=2)
 
 def panel_header(ax,letter,title,stat=None,kind='position'):
-    """Short panel heading and a non-obscuring strip of essential statistics."""
+    """Place headings and statistics above the plot."""
     ax.text(0,1.205,letter+'   '+title,transform=ax.transAxes,
             ha='left',va='bottom',fontsize=8.8,fontweight='bold',
             clip_on=False,color=DARK)
@@ -210,7 +210,7 @@ def shared_legend(fig,handles,labels,ncol):
                borderaxespad=0,labelspacing=0.1)
 
 def make_figures(ev,pub):
-    """Draw only from validated archived tables; never generate posterior paths."""
+    """Plot the saved cross-fit predictive summaries."""
     import numpy as np
     figure_theme()
     from matplotlib import pyplot as plt
@@ -287,7 +287,7 @@ def make_figures(ev,pub):
     shared_legend(fig,handles,['Generated','Cross-fit PPC mean','95% PI'],3)
     save(fig,pub,FIGURES[1])
 
-    # G3.3: missing pump opportunities have NO displayed estimate or band.
+    # G3.3: show estimates and intervals at observed pump levels.
     fig,axes=plt.subplots(1,2,figsize=(9.1,3.65))
     fig.subplots_adjust(left=.085,right=.985,top=.75,bottom=.24,wspace=.28)
     for i,gen in enumerate(('M3','M4')):

@@ -1,11 +1,13 @@
 # Figures
 
-The publication directory contains the 28 manuscript and supplementary figures in PNG, PDF and SVG formats. Figures 3, D1, E5 and E6 use embedded raster images in the PDF and SVG files.
+The publication directory contains all 28 manuscript and supplementary figures in PNG, PDF and SVG formats. Figure 3 and Figures D1, E5 and E6 contain raster artwork in their PDF and SVG versions.
 
-Run the following command from the repository root, choosing a fresh output directory:
+Run the figure builders from the repository root:
 
 ```bash
 python scripts/rebuild_figures.py --output outputs/figure_rebuild
 ```
 
-Use `--family` to select a family of plots. The builders read numerical tables and generate PNG, PDF and SVG files. They cover 24 figures; Figures 3, D1, E5 and E6 use an alternative layout. Figures 1, 2, A1 and C1 are supplied as publication artwork, with generators still to be supplied. The output directory keeps regenerated figures separate from the publication artwork. `figures/FIGURE_MANIFEST.csv` gives the file information and checksums.
+Choose a new output directory for each run. The optional `--family` argument selects a figure family. The builders read the numerical tables and generate 24 figures in PNG, PDF and SVG formats. Figure 3 and Figures D1, E5 and E6 have an alternative layout in the builders. Figures 1, 2, A1 and C1 are available as publication artwork.
+
+[FIGURE_MANIFEST.csv](../figures/FIGURE_MANIFEST.csv) lists the publication files and their checksums.

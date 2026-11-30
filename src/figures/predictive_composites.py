@@ -1,4 +1,4 @@
-"""Regenerate publication artwork from existing numerical summaries."""
+"""Plot predictive scores and composite recovery."""
 from __future__ import annotations
 
 import hashlib
@@ -134,7 +134,7 @@ def axes_style(ax: plt.Axes) -> None:
 def plot_metric(ax: plt.Axes, d: pd.DataFrame, column: str, *, ylabel: str,
                 baseline: float, title: str, yscale: str = "linear",
                 multiplier: float = 1) -> None:
-    # Replicate dots are offset only along the categorical axis, never in value.
+    # Offset replicate dots along the categorical axis to preserve their values.
     jitter = np.linspace(-.20, .20, 10)
     for i, vector in enumerate(VECTORS):
         rows = d.loc[d.subjID == vector].sort_values("replication")

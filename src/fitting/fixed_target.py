@@ -63,8 +63,8 @@ def verified_stan_scalar_mapping(fit, draws, n_balloons):
         "log_lik_balloon[1,1]", f"log_lik_balloon[60,{n_balloons}]",
         "log_lik_person[60]", "lp__"
     )
-    # Extract only the quantities needed to substantiate the scalar-axis order.
-    # The balloon log-likelihood matrix is read once and promptly released.
+    # Extract the variables used to check the scalar-axis order.
+    # Read the balloon log-likelihood matrix once to limit memory use.
     requested = ("mu_log_omega", "sigma_log_tau", "omega0", "tau",
                  "log_lik_balloon", "log_lik_person")
     named = fit.extract(pars=list(requested), permuted=False, inc_warmup=False)
@@ -133,7 +133,7 @@ def checked_sampler_archives(sampler, n_draws):
 
 
 def verify_persisted_chain_csv(private):
-    """Record evidence that four retained private Stan CSVs exist after HMC."""
+    """Check the four saved Stan chain files after sampling."""
     import csv
     chain_dir = private / "stan_chain_csv"
     paths = sorted(chain_dir.glob("m4_draws*.csv"))

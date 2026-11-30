@@ -1,4 +1,4 @@
-"""Verified conditional voluntary-choice scoring for hBayesDM bart_par4.
+"""Conditional choice scores for the Par4 model.
 
 For each balloon k and subject j, the official Stan source computes
     s = (phi + eta*n_succ) / (1 + eta*n_pump)
@@ -6,9 +6,9 @@ For each balloon k and subject j, the official Stan source computes
     Pr(continue at l) = logistic(tau*(omega-l))
 for l=1,...,pumps+1-explosion. Observed bursts censor stopping.
 
-Training observations affect the sufficient-statistic history but not the
-held-out log score. The entire 10-balloon sequence receives ONE conditional
-likelihood per joint posterior draw, then posterior integration follows.
+Training observations initialize the belief history. Calculate one
+conditional likelihood per joint draw for the ten held-out balloons,
+then integrate over the posterior.
 """
 import numpy as np
 from scipy.special import log_expit, logsumexp
@@ -64,12 +64,10 @@ def loglik_last10(pumps, explosions, draws, n_training=20):
                 l = np.arange(1, pump + 1, dtype=float)
                 logits = tau[:, None] * (omega[:, None] - l[None, :])
                 output += log_expit(logits).sum(axis=1)
-            # A voluntary stop is observed ONLY for a cashout; bursts are
-            # exogenous censoring and add no stop probability factor.
+            # Cashouts contribute a stop decision; bursts censor the choice path.
             if burst == 0:
                 output += log_expit(-tau * (omega - (pump + 1)))
-        # The exact official Stan across-balloon history update, including
-        # *observed* held-out balloons. Never score training decisions.
+        # Update the history with observed outcomes; score the held-out balloons.
         n_succ += pump - burst
         n_pump += pump
     if not np.isfinite(output).all():
@@ -88,8 +86,7 @@ def log_marginal(block_loglik):
 def summarise_chain_scores(loglik_four_chains):
     """One participant's full-chain and half-chain score sensitivity.
 
-    Posterior likelihood-weight ESS measures importance-weight concentration,
-    NOT MCMC effective sample size or an estimate of numerical MCSE.
+    Likelihood-weight ESS describes the concentration of integration weights.
     """
     x = np.asarray(loglik_four_chains, dtype=float)
     if x.shape != (4, 2000) or not np.isfinite(x).all():

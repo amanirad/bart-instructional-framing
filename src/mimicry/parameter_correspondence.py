@@ -85,7 +85,7 @@ def cross_parameter_tables(evidence):
             add_param(row,name,s)
         assert np.all((group['phi'] > 0) & (group['phi'] < 1))
         assert np.all(group['gam'] > 0) and np.all(group['tau'] > 0) and np.all(group['eta'] >= 0)
-        # Crucial: draw-wise transform preserves phi-gamma posterior dependence.
+        # Transform phi and gamma within each joint draw.
         omega = -group['gam'] / np.log(group['phi'])
         assert np.all(np.isfinite(omega)) and np.all(omega > 0)
         add_param(row, 'omega0_initial_policy_proxy', posterior_summary(omega))

@@ -1,10 +1,8 @@
-"""Fit the official hBayesDM Par4 model and preserve posterior chain identity.
+"""Fit Par4 and save the posterior samples.
 
-The same fitting and extraction procedure was used for the full sessions and
-first-20-balloon training blocks. Only the recorded sampling settings and
-NumPy initialization seed differ. We save the sampler fields and the original
-unpermuted draw tensor before obtaining parameter summaries. PyStan 2 returns
-an ndarray only when `pars` is omitted from an unpermuted extraction.
+The full-session and first-20 fits use the same extraction procedure.
+Sampling settings and seeds are supplied for each fit. Save sampler fields
+and unpermuted draws before calculating parameter summaries.
 """
 import csv
 import hashlib
@@ -17,7 +15,7 @@ from importlib.metadata import version
 
 
 def verify_installed_model():
-    """Check the package version and the actual files used by the study."""
+    """Check the hBayesDM version and model files."""
     import hbayesdm
     if version('hbayesdm') != '1.1.1' or version('pystan') != '2.19.1.1':
         raise RuntimeError('Require hBayesDM 1.1.1 and PyStan 2.19.1.1')
@@ -57,8 +55,8 @@ def fit_one(cond, datafile, directory, FIT_SETTINGS, numpy_seed):
     verify_installed_model()
     directory.mkdir(mode=0o700)
     np.random.seed(numpy_seed)
-    # np.random.seed seeds NumPy but does NOT guarantee deterministic PyStan
-    # chain RNGs with the public hBayesDM 1.1.1 wrapper.
+    # NumPy and PyStan use separate random-number generators.
+    # The hBayesDM 1.1.1 wrapper requires a sampler seed for deterministic chains.
     started = time.time()
     result = bart_par4(data=str(datafile), **FIT_SETTINGS)
     elapsed = time.time() - started
@@ -67,9 +65,9 @@ def fit_one(cond, datafile, directory, FIT_SETTINGS, numpy_seed):
         fit = getattr(result, '_TaskModel__fit', None)
     if fit is None or not hasattr(fit, 'get_sampler_params'):
         raise RuntimeError('Official wrapper fit object unavailable; no silent fallback')
-    # CRITICAL: persist original per-chain samples before summary statistics.
-    # PyStan 2.19: permuted=False returns an ndarray ONLY when pars=None.
-    # With pars=selected the returned object is an OrderedDict, not an ndarray.
+    # Save the original per-chain samples before calculating summaries.
+    # With permuted=False, PyStan 2.19 returns an array for pars=None
+    # and an OrderedDict for a selected parameter list.
     sampler = fit.get_sampler_params(inc_warmup=False)
     if len(sampler) != FIT_SETTINGS['nchain']:
         raise RuntimeError('Expected exactly four sampler chains')
@@ -94,7 +92,7 @@ def fit_one(cond, datafile, directory, FIT_SETTINGS, numpy_seed):
             or chain_draws.shape[1] != FIT_SETTINGS['nchain']
             or chain_draws.shape[2] != len(full_names)):
         raise RuntimeError('PyStan chain draws and fnames_oi dimensions do not align')
-    # Write chain evidence first, even if subsequent convergence checks fail.
+    # Save chain samples before checking convergence.
     with (directory / 'posterior_chain_draws.npz').open('xb') as fh:
         np.savez_compressed(
             fh, draws=chain_draws,

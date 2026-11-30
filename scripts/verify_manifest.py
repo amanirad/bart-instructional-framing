@@ -1,4 +1,4 @@
-"""Check the immutable file inventory from the repository root."""
+"""Check the repository files against the SHA-256 manifest."""
 import hashlib
 from pathlib import Path
 

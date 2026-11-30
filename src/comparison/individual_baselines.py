@@ -25,7 +25,7 @@ def demand(ok, message):
 
 
 def score_person(df, funcs):
-    """Repeat the exact preexisting scoring definitions without refitting M3/M4."""
+    """Calculate the baseline scores for the recorded decision paths."""
     demand(len(df) == 30, "expected 30 balloons per individual")
     train, test = df.iloc[:20], df.iloc[20:30]
     s_tr, f_tr = funcs["decision_counts"](train)

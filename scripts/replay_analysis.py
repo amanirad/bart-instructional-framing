@@ -1,4 +1,4 @@
-"""Run the study's saved-input analyses without sampling new model fits."""
+"""Run analyses using saved inputs and posterior samples."""
 from __future__ import annotations
 import argparse
 import csv
@@ -15,8 +15,7 @@ from src.comparison.pooled_baselines import verified_trial_hash, load_observatio
 from src.posterior_predictive.archives import permuted_par4, unpermuted
 from src.posterior_predictive.synthetic_summary import validate_balloon_rows
 
-# A receipt is deliberately required for every external input. It identifies
-# the exact saved file, not just its filename or the number of posterior draws.
+# Input receipts identify each saved file by its SHA-256 checksum.
 REQUIRED = {
     'behavior': ('trials',),
     'session_order': ('session_order', 'earnings'),
@@ -69,7 +68,7 @@ def synthetic_inputs(model, replicate):
 
 
 def compute(analysis, receipt, paths):
-    """Dispatch to the original numerical routines; return named output tables."""
+    """Run the selected analysis and return its named tables."""
     if analysis == 'behavior':
         from src.behavioral.session_data import load_trial_csv, compute as paired, METRICS
         verified_trial_hash(paths['trials'])
@@ -172,7 +171,7 @@ def main():
         else:
             with (output/(name+'.json')).open('x') as stream:
                 json.dump(table,stream,indent=2,allow_nan=False)
-    # Keep the receipt with the private outputs. Do not include it in releases.
+    # Store the input receipt with the local analysis outputs.
     with (output/'input_receipt.json').open('x') as stream:
         json.dump(receipt,stream,indent=2)
 

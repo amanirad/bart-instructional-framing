@@ -1,20 +1,24 @@
-# Posterior samples
+# Posterior samples and predictive simulations
 
-## Empirical fits
+## Experimental fits
 
-We fitted the Par4 and fixed-target models separately in conditions A and B, using the full 30-balloon sessions and the first 20 balloons. Each fit contains four chains. The full-session fits and the fixed-target training fits retain 1,000 post-warmup iterations per chain; the Par4 training fits retain 2,000.
+The Par4 and fixed-target models were fitted separately in conditions A and B, using the full 30-balloon sessions and the first 20 balloons. Each fit contains four chains. The full-session fits and fixed-target training fits retain 1,000 iterations per chain after warmup; the Par4 training fits retain 2,000.
 
-## Files and dimensions
+| File | Contents |
+| --- | --- |
+| `posterior_chain_draws.npz` | Float64 tensor `draws` with axes (iteration, chain, Stan scalar parameter). The `stan_full_names` array labels the final axis. |
+| `sampler_draws_by_chain.npz` | Six sampler fields for each chain, in retained iteration order. |
+| `posterior_draws.npz` (Par4) | Permuted joint draws, including individual arrays `phi`, `eta`, `gam`, `tau` with axes (draw, participant). |
+| `posterior_predictive/replicates.npz` | Par4 predictive arrays `pumps`, `burst`, `thresholds` with shape (2, 500, 60, 30). Conditions are ordered A, B; `draw_indices` gives the zero-based Full30 posterior indices. |
 
-- `posterior_chain_draws.npz`: the original unpermuted float64 tensor `draws` (post-warmup iteration, chain, Stan scalar parameter). The `stan_full_names` array labels its final axis and `axis_description` records the axis order.
-- `sampler_draws_by_chain.npz`: the six sampler fields for each of the four chains, in post-warmup iteration order.
-- `posterior_draws.npz` (Par4): the original permuted joint draws. The individual arrays `phi`, `eta`, `gam` and `tau` have shape (draw, participant). Group parameters and `sigma` share the draw axis. The draw order is preserved for predictive simulations.
-- `posterior_predictive/replicates.npz`: the real-data Par4 predictive simulations, with `pumps`, `burst` and `thresholds` of shape (2 conditions, 500 replications, 60 participants, 30 balloons). Conditions are ordered A, B; `draw_indices` refers to the zero-based permuted Full30 draw indices.
+The Par4 First20 fit for condition A exceeded the tree-depth criterion and is exploratory. The remaining selected empirical fits passed their recorded diagnostic screens. The [experimental data dictionary](../data/empirical/DATA_DICTIONARY.md) defines the study indices.
 
-The experimental fitting inputs and study-index correspondence are described in `data/empirical/DATA_DICTIONARY.md`. The condition A Par4 First20 fit is exploratory because it exceeded the tree-depth criterion. The remaining selected fits passed their recorded diagnostic screens. `FILE_INDEX.csv` records the empirical array type, sample count and source checksum. `SHA256SUMS` provides file-integrity checks for this directory.
+## Synthetic fits and predictive paths
 
-The archived arrays support conditional scoring and posterior predictive analyses using the original draw order. Use `allow_pickle=False` when loading NPZ files. See the repository analysis guides for the input formats and scoring conventions.
+- [Par4 recovery](recovery/par4/README.md): ten 30-balloon fits and individual posterior draws.
+- [Fixed-target recovery](recovery/fixed_target/README.md): ten chain arrays, scalar labels, Stan inputs and recovery tables.
+- [Nested-length recovery](recovery/nested/README.md): ten available posterior arrays and the distinct nested trajectories.
+- [Own-generator PPC](own_generator/README.md): 20 predictive trajectory sets, selected indices and source checksums.
+- [Bidirectional mimicry](mimicry/bidirectional/README.md): two cross-fits, sampler fields and predictive trajectories.
 
-## Parameter recovery
-
-The [Par4 recovery archive](recovery/par4/README.md) contains the ten 30-balloon fits, their original permuted individual draws and numerical fit reports. Its file index links each fit to the corresponding synthetic input. The [fixed-target recovery archive](recovery/fixed_target/README.md) supplies the ten original chain arrays, scalar labels, Stan inputs, scientific fit reports and recovery tables. The [exploratory nested-length archive](recovery/nested/README.md) includes all ten available posterior arrays, the distinct nested trajectories and diagnostic records. The [bidirectional mimicry archive](mimicry/bidirectional/README.md) supplies the two Rep01 cross-fits, sampler records, exact inputs and stored cross-model PPC trajectories. The [own-generator archive](own_generator/README.md) supplies all twenty sets of stored predictive trajectories, their selected draw indices and source-posterior receipts.
+Load NPZ files with `numpy.load(path, allow_pickle=False)`. Retain the original ordering when selecting joint draws. The empirical `FILE_INDEX.csv` and the indices in each synthetic archive identify the inputs and source checksums. `SHA256SUMS` lists the checksums of the files in this directory. See the [analysis guide](../analyses/README.md) for the procedures.

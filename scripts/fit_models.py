@@ -1,4 +1,4 @@
-"""Inspect a recorded real-data fitting configuration; sample only on request."""
+"""Check a real-data fitting configuration before sampling."""
 import argparse
 import csv
 import json
@@ -30,7 +30,7 @@ def main():
     row = settings(args.analysis)
     n_balloons = 20 if 'First20' in args.analysis else 30
     condition_b = args.analysis.endswith(" B")
-    # Preserve the original B indices. This check does not establish cross-session linkage.
+    # Retain the condition B model indices; pairing uses the study index.
     data = stan_data(args.trials, n_balloons, subject_ids=range(61,121) if condition_b else range(1,61))
     expected_input(args.trials, args.input_sha256)
     out = checked_output(args.output, ROOT)

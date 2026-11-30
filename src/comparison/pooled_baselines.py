@@ -81,7 +81,7 @@ def load_observations(path: Path) -> dict:
 
 
 def event_counts(pumps: np.ndarray, burst: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Index-specific continuation and opportunity counts (no post-burst stops)."""
+    """Count continuation choices and observed opportunities at each pump index."""
     if pumps.ndim != 1 or burst.shape != pumps.shape:
         raise ValueError('Pumps/bursts must be aligned one-dimensional balloon arrays')
     n, c = np.zeros(P_MAX, dtype=np.int64), np.zeros(P_MAX, dtype=np.int64)
@@ -126,7 +126,7 @@ def information(exposures: np.ndarray, theta: np.ndarray) -> np.ndarray:
 
 
 def fit_m2(c: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Validated two-parameter pooled logistic likelihood; no priors or MCMC."""
+    """Evaluate the two-parameter pooled logistic likelihood for maximum likelihood estimation."""
     if n.sum() < 10:
         raise RuntimeError('Insufficient decision opportunities')
     def negll(t):

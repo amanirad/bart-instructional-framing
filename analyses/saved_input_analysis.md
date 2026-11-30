@@ -8,7 +8,7 @@ Run `python scripts/verify_saved_results.py` from the repository root. This calc
 
 ## Inputs to the analysis driver
 
-Each receipt is a JSON object containing `analysis` and `inputs`. Each entry in `inputs` contains `path` (absolute or relative to the receipt) and the SHA-256 of the approved file. An example receipt is:
+An input receipt is a JSON object containing `analysis` and `inputs`. Each entry in `inputs` contains `path` (absolute or relative to the receipt) and the SHA-256 of the approved file. For example, save the following receipt in the repository root:
 
 ```json
 {
@@ -25,7 +25,7 @@ Use the digest from the study's file inventory to establish the source of each i
 python scripts/replay_analysis.py behavior --receipt /path/to/receipt.json --output outputs/behavior
 ```
 
-The command above checks the receipt. Adding `--execute` starts the numerical calculation. For PPC workflows, this runs the predictive simulations using saved posterior draws. Handle individual scores, posterior files and receipts in accordance with the study's data-sharing arrangements.
+The command checks the input files and their checksums. Add `--execute` to run the calculation. For PPC workflows this option generates predictive paths from the saved draws. Keep individual scores and input receipts in a separate output directory.
 
 | Analysis | Required input keys | Numerical procedure |
 | --- | --- | --- |
@@ -57,4 +57,4 @@ The nested-length analysis is exploratory. `provenance/nested_fit_settings.csv` 
 
 ## Remaining inputs and code
 
-The M4 recovery-summary and cross-parameter routines use the numerical definitions in the Supplement. Full replay requires the original draw-file mapping, the remaining real-data table generators and the nested runner. `provenance/analysis_sources.csv` records the source digests and `provenance/analysis_coverage.csv` lists the available workflows and input requirements. The paired earnings contrast uses the recorded condition totals.
+The M4 recovery summaries and cross-parameter calculations follow the definitions in the Supplement. See `provenance/analysis_sources.csv` for source checksums and `provenance/analysis_coverage.csv` for the inputs and status of each workflow. The paired earnings analysis uses the recorded condition totals.

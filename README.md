@@ -1,57 +1,65 @@
 # Reward Maximization versus Burst Minimization in the BART: What Instructions Change and What Models Can Tell Us
 
-Jamal Amani Rad and Vahid Nejati
+**Jamal Amani Rad and Vahid Nejati**
+
+Data and analysis code accompanying our manuscript submitted to the *Journal of Risk and Uncertainty* (JRU 2026-150).
 
 ## Study
 
-We examined how instructions to maximize earnings or minimize balloon bursts affect decisions in the Balloon Analogue Risk Task (BART). Sixty participants completed two counterbalanced sessions of 30 balloons. We compared paired behavioral outcomes and five conditional choice models: random responding (M0), constant continuation probability (M1), pump-index logistic regression (M2), the four-parameter belief-updating model (M3, Par4), and a hierarchical fixed-target model (M4). We also assessed prediction on the final ten balloons, posterior predictive performance, parameter recovery and cross-model mimicry.
+We studied how two sets of instructions, maximizing earnings and minimizing balloon bursts, affect sequential risky decisions in the Balloon Analogue Risk Task (BART). Sixty participants completed 30 balloons under each instruction in a counterbalanced design. The analyses examine pumping behavior, realized earnings, session order, and the extent to which cognitive models can distinguish the processes underlying these decisions.
 
-## Repository structure
+The study compares five models of continuation choices:
 
-| Directory | Contents |
+| Model | Description |
 | --- | --- |
-| `data/` | Experimental trials, session order, earnings, model inputs and synthetic datasets |
-| `src/` | Model implementations, analysis functions and plotting routines |
-| `posteriors/` | Empirical posterior draws, sampler diagnostics, predictive replicates and synthetic recovery draws |
-| `analyses/` | Analysis methods and execution instructions |
-| `results/` | Numerical results and 41 manuscript and supplementary tables |
-| `figures/publication/Main/` | Figures 1–3 |
-| `figures/publication/Supplementary_Materials/` | Figures A1, C1, D1, E1–E12, F1–F4 and G1–G6 |
-| `scripts/` | Data checks, model fitting, posterior export, analysis and figure generation |
-| `tests/` | Numerical and input-validation tests |
-| `environment/` | Software versions |
-| `provenance/` | Source information, sampling settings and file checksums |
+| M0 | Random responding |
+| M1 | Constant continuation probability |
+| M2 | Pump-index logistic regression |
+| M3 | Four-parameter belief-updating model (Par4; hBayesDM 1.1.1) |
+| M4 | Hierarchical fixed-target model |
 
-## Data
+We compare conditional choice scores over the full session and predictions for the final ten balloons. Posterior predictive checks, parameter recovery and synthetic cross-fitting examine model adequacy and the interpretation of the fitted parameters.
 
-The experimental dataset contains 3,600 trials from 60 participants. The study index links the two conditions. The condition-specific CSVs provide the inputs to the fitted models. Participant-level files contain session sequence, outcome counts and recorded monetary totals. We use the recorded condition totals for the paired earnings analysis in Table 1.
+## Data and materials
 
-The synthetic recovery experiments use 60 generating vectors per model and ten independent trajectories for each cohort. The full trajectories contain 200 balloons per person for Par4 and 30 for M4. Simulations assume a discrete uniform threshold distribution over integers 1–128. See the [data guide](data/README.md) and [experimental data dictionary](data/empirical/DATA_DICTIONARY.md).
+The [experimental data](data/empirical/) contain 3,600 balloon records, condition-specific fitting inputs, session order and recorded earnings for the 60 participants. Variable definitions and coding are given in the [data dictionary](data/empirical/DATA_DICTIONARY.md).
 
-## Posterior samples
+The [synthetic data](data/synthetic/) include the generating parameters and independent trajectories for the recovery and model-mimicry analyses. The [posterior archive](posteriors/README.md) provides the fitted samples and predictive simulations used in the analyses. The samples retain their original joint-draw order.
 
-The eight empirical fits contain 40,000 retained joint posterior draws across the two models, two conditions and two fitting windows. We provide the original chain arrays and sampler fields, together with the permuted Par4 draws and 500 predictive replicates per condition. The ten Par4 recovery fits provide 80,000 permuted joint draws and numerical fit reports. The ten fixed-target recovery fits provide 40,000 joint draws in their original chain order, along with scalar labels, Stan inputs and recovery tables. See the [posterior file guide](posteriors/README.md).
+The [publication tables](results/publication_tables/) contain all 41 tables from the manuscript and supplementary materials. The 28 publication figures are available in [PNG, PDF and SVG formats](figures/publication/).
 
-## Running the code
+## Analysis and supplementary materials
 
-From the repository root, install the verification dependencies and run:
+| Section | Analysis | Results |
+| --- | --- | --- |
+| Appendix A | Paired behavior, earnings, period and sequence | [Behavior](results/behavior/), [session order](results/session_order/) |
+| Appendix B | Choice models and hierarchical estimation | [Models](src/models/), [fitting code](src/fitting/) |
+| Appendix C | Full-session scores and time-ordered prediction | [Comparison](results/comparison/), [prediction](results/prediction/) |
+| Appendix D | Experimental posterior predictive checks | [Predictive results](results/posterior_predictive/) |
+| Appendix E | Recovery and practical identification | [Par4](results/par4_recovery/), [fixed-target](results/fixed_target_recovery/) |
+| Appendix F | Own-generator predictive validation | [Results](results/own_generator/), [predictive paths](posteriors/own_generator/) |
+| Appendix G | Bidirectional model mimicry | [Results](results/mimicry/), [cross-fit archive](posteriors/mimicry/bidirectional/) |
+
+## Running the analyses
+
+Use Python 3.13.5 for the verification and figure scripts. From the repository root:
 
 ```bash
 python -m pip install -r environment/requirements-verification.txt
 python scripts/verify_manifest.py
-python scripts/verify_synthetic_data.py
 python scripts/verify_empirical_data.py
+python scripts/verify_synthetic_data.py
 python scripts/verify_saved_results.py
 python -m unittest discover -s tests -v
 python scripts/rebuild_figures.py --output outputs/figure_rebuild
 ```
 
-The figure builders generate 24 figures from the numerical tables. Figures 3, D1, E5 and E6 use an alternative graphical layout. The publication directory contains all 28 manuscript figures; generators for Figures 1, 2, A1 and C1 remain to be supplied. The [figure guide](analyses/figure_reproduction.md) describes the output formats.
+These commands check the data and selected numerical results, run the unit tests and generate 24 figures in a separate output directory. The [analysis guide](analyses/README.md) describes the individual analyses, including [scoring with saved posterior samples](analyses/temporal_prediction.md), [recovery and predictive checks](analyses/recovery_and_predictive_checks.md), [saved-input analysis](analyses/saved_input_analysis.md) and [figure generation](analyses/figure_reproduction.md).
 
-Full-session scores describe fit to the observed sessions. Temporal prediction uses the posterior fitted to balloons 1–20 and the observed feedback history. The condition A Par4 training fit failed the strict tree-depth criterion, so its predictive scores are exploratory. The nested-length recovery study also includes exploratory fits; see the diagnostic tables.
+For model fitting, use the separate [fitting environment](environment/README.md) and follow the [fitting guide](analyses/model_fitting.md). The original Par4 training fit in condition A exceeded the tree-depth criterion; its predictive scores are exploratory. The nested-length recovery comparison is also exploratory.
 
-## Analysis guides
+## Citation and use
 
-The [analysis guide](analyses/README.md) lists the workflows and numerical outputs. [Model fitting](analyses/model_fitting.md) describes the M0–M4 implementations and sampling settings. [Temporal prediction](analyses/temporal_prediction.md), [recovery and predictive checks](analyses/recovery_and_predictive_checks.md), and [saved-input analysis](analyses/saved_input_analysis.md) explain the required inputs and scoring conventions.
+Please cite the accompanying study when using these materials. Author and repository information is available in [CITATION.cff](CITATION.cff). The repository contains deidentified experimental records and synthetic data.
 
-The included tests and saved-result checks cover the released numerical inputs. The empirical posterior archives are included in `posteriors/`. The Par4 and fixed-target recovery archives are supplied in `posteriors/recovery/`. The exploratory nested-length archive includes the nine original fitting lengths, the N15 sensitivity fit, original inputs and diagnostic records. The bidirectional cross-fit archive in `posteriors/mimicry/bidirectional/` supplies the original cross-fit draws, sampler statistics, selected PPC indices, trajectories and numerical records for Appendix G. The own-generator archive in `posteriors/own_generator/` supplies the 5,120 stored predictive paths, original draw indices and source receipts for Appendix F. Model refitting uses the sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.
+The bundled hBayesDM sources retain their [upstream license](src/models/hbayesdm/LICENSE). Please contact the authors for permission to reuse the original project code and materials.

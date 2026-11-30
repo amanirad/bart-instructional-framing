@@ -1,4 +1,4 @@
-"""Read saved posterior arrays without changing the original sample order."""
+"""Load posterior samples in their original order."""
 import json
 import numpy as np
 from src.posterior_predictive.synthetic_summary import m4_index_metadata
@@ -18,7 +18,7 @@ def permuted_par4(path, n_draws):
 
 
 def unpermuted(path, metadata_path, model):
-    """Use the original Stan scalar labels, rather than guessing indices.
+    """Locate participant parameters using their Stan labels.
 
     Each returned array has iteration, chain, subject axes. Keep those axes
     when selecting a joint draw across participants in a predictive path.

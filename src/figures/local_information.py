@@ -1,4 +1,4 @@
-"""Regenerate publication artwork from existing numerical summaries."""
+"""Plot local information."""
 from __future__ import annotations
 
 import hashlib

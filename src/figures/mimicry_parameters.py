@@ -1,4 +1,4 @@
-"""Rebuild publication figures from archived numerical tables."""
+"""Plot cross-model parameter and behavioral correspondence."""
 import csv
 import hashlib
 import math
@@ -52,7 +52,7 @@ def numerical(rows, key):
     return values
 
 def paired_stats(x, y):
-    """Raw-scale Pearson r, its square, and signed mean(y−x), not predictive R²."""
+    """Calculate Pearson r, r squared and mean(y−x) on the original scale."""
     import numpy as np
     x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
     assert x.shape == y.shape == (60,) and np.isfinite(x).all() and np.isfinite(y).all()
@@ -70,7 +70,7 @@ def one_per_subject(rows, id_col='subjID'):
     return sorted(rows, key=lambda r:int(r[id_col]))
 
 def figure_theme():
-    """Journal-oriented, vector-safe typography and controlled visual hierarchy."""
+    """Set figure typography."""
     import matplotlib as mpl
     mpl.use('Agg',force=True)
     from matplotlib import pyplot as plt
@@ -125,7 +125,7 @@ def same_limits(x, lower, upper, log=False):
     return float(np.min(all_vals))-pad,float(np.max(all_vals))+pad
 
 def statistic_strip(ax,stat,compact=False):
-    """Place only essential statistics above the data field on the raw scale."""
+    """Place summary statistics above the plot."""
     if compact:
         lines=[(1.095, r'$r = {:.3f}$    $r^2 = {:.3f}$'.format(
                     stat['pearson_r'],stat['pearson_r_squared'])),
@@ -158,7 +158,7 @@ def scatter_with_interval(ax,x,y,lo,hi,log=False):
     ax.set_ylim(*border)
 
 def legend_for_points(fig,predictive=False):
-    """Two accurate glyph keys (point and vertical whisker); no identity legend."""
+    """Show the point estimate and interval in the legend."""
     from matplotlib.lines import Line2D
     point=Line2D([0],[0],marker='o',linestyle='None',markersize=4.1,
                  markerfacecolor=COLOR,markeredgecolor='#194762',
@@ -172,7 +172,7 @@ def legend_for_points(fig,predictive=False):
                handlelength=.8,handletextpad=.45,borderaxespad=0.)
 
 def save_figure(fig,stem):
-    """Produce vector figures and high-resolution bitmap on Aire only."""
+    """Save vector and high-resolution raster figures."""
     from matplotlib import pyplot as plt
     for ext in ('pdf','svg','png'):
         options={'facecolor':'white','edgecolor':'none'}
@@ -186,7 +186,7 @@ def metrics_by_label(metrics,label):
     return matches[0]
 
 def make_figures(ev,publication):
-    """Draw exactly G3.4–G3.6 from previously verified subject-level CSVs."""
+    """Plot cross-model correspondence from participant-level tables."""
     import numpy as np
     from matplotlib import pyplot as plt
     a=one_per_subject(ev['archive']['Table_G3_3_M4gen_M3fit_Individual_Parameter_Correspondence.csv'])
@@ -255,7 +255,7 @@ def make_figures(ev,publication):
         ax.set(xlabel=xlabel,ylabel=ylabel)
     save_figure(fig,figdir/FIGURES[1])
 
-    # Figure G3.6: compare each cohort to its own cross-fit PPC mean, not heldout.
+    # Figure G3.6: compare each cohort with its in-sample cross-fit predictive mean.
     fig,axes=plt.subplots(1,2,figsize=(7.2,3.62))
     fig.subplots_adjust(left=.1,right=.98,bottom=.14,top=.755,wspace=.34)
     legend_for_points(fig,predictive=True)

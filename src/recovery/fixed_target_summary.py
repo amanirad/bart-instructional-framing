@@ -14,7 +14,7 @@ MAX_TREEDEPTH = 12
 
 
 def chains_and_parameters(fit) -> tuple[np.ndarray, list[str], dict]:
-    """Extract *unpermuted* posterior draws, preserving exact chain identity."""
+    """Extract posterior draws in their original chain order."""
     arr = np.asarray(fit.extract(permuted=False, inc_warmup=False), dtype=np.float64)
     names = list(fit.flatnames)
     assert arr.ndim == 3 and arr.shape[:2] == (ITER - WARMUP, CHAINS), \
@@ -82,7 +82,7 @@ def diagnostics(fit, sampled: dict) -> dict:
 
 
 def compute_recovery(sampled: dict, provenance: dict) -> tuple[list[list[object]], list[list[object]]]:
-    """Numerical recovery at individual and hyperparameter levels ."""
+    """Summarize individual and group parameter recovery."""
     rows = []
     for key, truth_key in (("omega0", "true_omega0"), ("tau", "true_tau")):
         draw = sampled[key].reshape(-1, 60)

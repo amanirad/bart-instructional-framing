@@ -1,4 +1,4 @@
-"""No-learning M4 conditional-choice scoring and model-comparison summaries.
+"""Conditional choice scores for the fixed-target model.
 
 The reference M3 implementation is copied byte-for-byte from the executed,
 SHA-verified 10 November B-v2 scorer. M4 uses the same observed voluntary
@@ -47,7 +47,7 @@ def m4_block_loglik(pumps, explosions, omega, tau):
 
 
 def summarize_chains(loglik_by_chain):
-    """Summaries for four equally long chains, not an MCMC convergence test.
+    """Score summaries across four equally long chains.
 
     The likelihood weight ESS is NOT bulk/tail ESS or a rigorous MCSE. The
     chain/half-chain spread describes sensitivity of posterior integration.

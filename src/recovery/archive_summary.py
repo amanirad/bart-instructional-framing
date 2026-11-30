@@ -1,4 +1,4 @@
-"""Aggregate archived recovery estimates without rerunning any fit."""
+"""Summarize parameter recovery from saved estimates."""
 import numpy as np
 import pandas as pd
 

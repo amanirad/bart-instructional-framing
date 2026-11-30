@@ -1,4 +1,4 @@
-"""Rebuild publication figures from archived numerical tables."""
+"""Plot own-generator predictive summaries."""
 import csv
 import hashlib
 import math
@@ -45,7 +45,7 @@ def valid_float(row,key):
     return number
 
 def numeric_stats(x,y):
-    """Pairwise *descriptive* raw-scale r, r² and bias=mean(PPC−generated)."""
+    """Calculate descriptive r, r squared and mean predictive bias."""
     import numpy as np
     x=np.asarray(x,dtype=float);y=np.asarray(y,dtype=float)
     assert x.shape==y.shape and len(x)>=3
@@ -57,7 +57,7 @@ def numeric_stats(x,y):
             'mean_absolute_difference':float(np.abs(d).mean())}
 
 def prepare_descriptive(data):
-    """Derive and cross-check only plotting coordinates from archived CSV rows."""
+    """Calculate and check plotting coordinates."""
     import numpy as np
     replicates={};trends={};exposure={};residuals={};stats=[]
     rows=data['Table_G2_2_replicate_results_for_journal.csv']
@@ -162,7 +162,7 @@ def ax_style(ax, yzero=False):
     if yzero: ax.axhline(0,color=GUIDE,lw=0.9,ls=(0,(4,3)),zorder=1)
 
 def stat_tag(ax,row,extra=''):
-    """Small, non-occluding statistical strapline above plotting area."""
+    """Place summary statistics above the plot."""
     st='r={:.2f}   r²={:.2f}   Bias={:+.3g}'.format(row['pearson_r'],row['pearson_r_squared'],row['bias_ppc_minus_generated'])
     if extra: st+='   '+extra
     ax.text(0.0,1.012,st,transform=ax.transAxes,va='bottom',ha='left',fontsize=7.3,color=GUIDE,clip_on=False)

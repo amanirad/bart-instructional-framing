@@ -1,4 +1,4 @@
-"""Rebuild publication figures from archived numerical tables."""
+"""Plot fixed-target parameter recovery."""
 import csv
 import hashlib
 import math
@@ -52,7 +52,7 @@ def numerical(rows, field):
     return a
 
 def corr_and_bias(x, y):
-    """Correspondence of 60 paired subjects, not held-out predictive R²."""
+    """Descriptive correspondence across 60 paired participants."""
     import numpy as np
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -193,7 +193,7 @@ def plot_all(ev, pub):
     subj=inp['Table_S6_participant_repeated_path_summary.csv']
     group=inp['Table_S2_group_parameter_recovery.csv']
     x=np.arange(1,11)
-    # S1: two separate panels; no line for a constant mean that might look inferential.
+    # S1: display the two recovery panels.
     fig,axes=plt.subplots(1,2,figsize=(7.2,3.30))
     fig.subplots_adjust(left=.09,right=.985,bottom=.18,top=.79,wspace=.27)
     for ax,p,letter,label,c in zip(axes,('omega0','tau'),('A','B'),
@@ -206,7 +206,7 @@ def plot_all(ev, pub):
                ylabel='Person-level Pearson r')
         panel_header(ax,letter,label)
     save_fig(fig,figdir/FIGURES[0])
-    # S2: 60 frozen people; mean posterior point estimates across ten paths.
+    # S2: mean posterior estimates across ten paths for each participant.
     fig,axes=plt.subplots(1,2,figsize=(7.2,3.75))
     fig.subplots_adjust(left=.095,right=.985,bottom=.155,top=.755,wspace=.31)
     legend=Line2D([0],[0],marker='|',linestyle='None',color=INTERVAL,
@@ -232,7 +232,7 @@ def plot_all(ev, pub):
                ylabel='Mean fitted posterior mean')
         panel_header(ax,letter,label,st)
     save_fig(fig,figdir/FIGURES[1])
-    # S3: empirical coverage in each synthetic path, NOT independent calibration proof.
+    # S3: descriptive interval coverage by synthetic path.
     fig,axes=plt.subplots(1,2,figsize=(7.2,3.30))
     fig.subplots_adjust(left=.10,right=.985,bottom=.18,top=.79,wspace=.28)
     for ax,p,letter,label,c in zip(axes,('omega0','tau'),('A','B'),

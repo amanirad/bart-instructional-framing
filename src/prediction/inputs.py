@@ -41,7 +41,7 @@ def load_trials(path, n_balloons=30, *, subject_ids=None):
 
 
 def load_draws(path, ids, parameters):
-    """Read a validated adapter export, not a raw sampler archive.
+    """Load posterior arrays in the scoring format.
 
     Axes are chain, draw, subject, parameter. Parameter and subject labels
     must match the requested order exactly. No implicit reshaping occurs.

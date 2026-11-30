@@ -1,4 +1,4 @@
-"""Rebuild publication figures from archived numerical tables."""
+"""Plot Par4 parameter recovery."""
 import csv
 import hashlib
 import math

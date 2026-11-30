@@ -24,7 +24,7 @@ def welch(effect, se, df):
 
 
 def contrast(a,b,order):
-    """Balanced 2x2 crossover: no separable carryover estimate with two periods.
+    """Estimate condition, period and sequence effects in a balanced 2x2 design.
 
     D = A-B. E[D | AB]=treatment - period; E[D | BA]=treatment + period.
     Subject-average sequence difference compares AB vs BA between people.
@@ -63,8 +63,8 @@ def sensitivity(a,b,order,n_perm=PERM_N,n_boot=BOOT_N):
     observed=[treatment,period,sequence]
     rng=np.random.default_rng(PERM_SEED)
     hits_period=hits_sequence=0
-    # Balanced label permutation preserves n=30 in each sequence. It checks
-    # sensitivity, not an exact randomisation proof without assignment records.
+    # Permute sequence labels while keeping 30 participants per sequence.
+    # This is a sensitivity analysis.
     for j in range(0,n_perm,5000):
         n=min(5000,n_perm-j)
         selected=np.argsort(rng.random((n,60)),axis=1)[:,:30]

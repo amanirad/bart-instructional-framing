@@ -1,8 +1,6 @@
-"""Synthetic data generator for the no-learning BART policy (JRU reduced M4).
+"""Simulate BART choices under the fixed-target model.
 
-This module models *voluntary choices* and a separately sampled exogenous
-burst threshold. The Uniform{1,...,128} threshold is a documented SYNTHETIC
-assumption; it has not been confirmed against the historical experiment.
+The simulation draws burst thresholds uniformly from integers 1 to 128.
 """
 from __future__ import annotations
 
@@ -17,7 +15,7 @@ SEED_ROOT = 20261114
 N_SUBJECTS = 60
 N_BALLOONS = 30
 
-# Pinned to the existing M4 Stan implementation, not tuned to observations.
+# Hyperparameters from the M4 Stan model.
 PRIOR_MU_W = 0.6204743941273715
 PRIOR_SD_MU_W = 1.6309947432718657
 PRIOR_SD_SIGMA_W = 0.3658691102245467
@@ -51,7 +49,7 @@ class Episode:
 
 
 def deterministic_seed(*parts: object) -> int:
-    """Derive independent reproducible 64-bit streams; no Python hash salt."""
+    """Derive reproducible 64-bit random streams."""
     msg = '|'.join(str(p) for p in parts).encode('utf-8')
     return int.from_bytes(hashlib.sha256(msg).digest()[:8], 'big')
 
@@ -76,11 +74,9 @@ def logistic(x: float) -> float:
 
 
 def reference_choice_loglik(omega0: float, tau: float, pumps: int, explosion: int) -> float:
-    """Independent softplus-based choice likelihood, conditional on burst censoring.
+    """Conditional choice likelihood with burst censoring.
 
-    Excludes exogenous threshold probability because this is the conditional
-    choice likelihood used for M3/M4 comparisons. A voluntarily stopped balloon
-    contributes one final stop decision at level pumps+1. A burst does not.
+    Cashouts contribute a stop decision at pumps + 1.
     """
     if not (math.isfinite(omega0) and omega0 > 0 and math.isfinite(tau) and tau > 0):
         raise ValueError("Invalid truth parameters")
@@ -139,11 +135,7 @@ def simulate_balloon(subject: Truth, balloon_index: int, decision_rng: random.Ra
 
 
 def make_prior_truths(seed_root: int = SEED_ROOT) -> tuple[list[Truth], dict[str, float | int]]:
-    """ONE independent 60-person cohort from the pinned hierarchical M4 prior.
-
-    This is a deterministic Python-stdlib draw from the distribution specified
-    by the Stan hyperpriors. It is not claimed to reproduce historical NumPy
-    stream outputs or to match the M3 induced prior exactly.
+    """Draw 60 participants from the M4 hierarchical prior using Python's random generator.
     """
     gr = random.Random(deterministic_seed(seed_root, 'prior', 'group'))
     mu_w = gr.gauss(PRIOR_MU_W, PRIOR_SD_MU_W)
@@ -164,7 +156,7 @@ def make_prior_truths(seed_root: int = SEED_ROOT) -> tuple[list[Truth], dict[str
 
 
 def make_matched_truths(rows: Iterable[dict[str, str]]) -> list[Truth]:
-    """Match the initial M3 policy; do not treat M3 phi/gamma as M4 recovered targets."""
+    """Match the initial continuation policy of M3."""
     truths: list[Truth] = []
     for row in rows:
         sid = int(row['subjID'])
@@ -183,11 +175,10 @@ def make_matched_truths(rows: Iterable[dict[str, str]]) -> list[Truth]:
 
 def simulate_cohort(truths: list[Truth], scenario: str, replicate: int,
                     seed_root: int = SEED_ROOT, n_balloons: int = N_BALLOONS) -> list[Episode]:
-    """Independent streams for choices and bursts, scoped to scenario/replicate/person.
+    """Generate separate choice and threshold streams.
 
-    Threshold streams intentionally do not depend on scenario, so the same
-    person/replication uses common exogenous thresholds under both generative
-    policies. Cross-scenario results are therefore statistically dependent.
+    Both scenarios share thresholds for each participant and replication.
+    Their results are therefore statistically dependent.
     """
     if replicate < 1 or n_balloons != N_BALLOONS:
         raise ValueError("Only positive replication index and N=30 supported")

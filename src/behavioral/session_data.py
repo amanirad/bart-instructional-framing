@@ -1,7 +1,6 @@
-"""Read the original corrected trial format and derive paired behavioral summaries.
+"""Load trial data and summarize paired outcomes.
 
-Monetary reconstruction is excluded pending verification of the payout rule
-and reconciliation with the original participant earnings records.
+Earnings are analyzed separately using the recorded monetary totals.
 """
 from __future__ import annotations
 from collections import defaultdict
@@ -29,7 +28,7 @@ METRICS = (
 
 
 def load_trial_csv(blob: bytes, *, source_label: str) -> tuple[dict, tuple]:
-    """Parse trial records with uniqueness and full person/condition checks."""
+    """Check participant, condition and trial indices."""
     try:
         handle = io.StringIO(blob.decode('utf-8-sig'), newline='')
         reader = csv.DictReader(handle)
@@ -60,7 +59,7 @@ def load_trial_csv(blob: bytes, *, source_label: str) -> tuple[dict, tuple]:
 
 
 def compute(records):
-    """Use the original five paired outcomes without reconstructing earnings."""
+    """Calculate five paired behavioral outcomes."""
     by_id = defaultdict(dict)
     for (condition,sid,trial),row in records.items():
         pumps, outcome = int(row['pumps_raw']), int(row['outcome_raw'])

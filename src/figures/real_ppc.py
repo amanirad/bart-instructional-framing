@@ -1,4 +1,4 @@
-"""Regenerate publication artwork from existing numerical summaries."""
+"""Plot experimental posterior predictive summaries."""
 from __future__ import annotations
 
 from pathlib import Path

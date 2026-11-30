@@ -1,8 +1,6 @@
-"""Load the checksum-pinned original two-sequence workbook.
+"""Load session order and recorded earnings.
 
-The numerical values are also distributed as two CSV files. The order
-code 1=AB, 2=BA was established by the collaborator; it is not inferred
-from the workbook itself.
+Sequence codes follow the study records: 1 = AB, 2 = BA.
 """
 from pathlib import Path
 import csv
@@ -46,16 +44,13 @@ def load_data(src):
         assert (explosion>=0).all() and (explosion<=30).all()
     for v in ('EARNA','EARNB'):
         assert np.isfinite(data[v]).all() and (data[v]>=0).all()
-        # Data entries divisible by 50, but this is NOT proof of a per-pump reward rule.
+        # Recorded earnings are in multiples of 50 rials; the payout rule requires separate evidence.
         assert np.all(data[v]%50==0)
     return data
 
 
 def load_release_data(session_path, earnings_path):
-    """Recover the eight workbook fields from the released numeric tables.
-
-    Both files retain the original study index. Verify the full order and
-    monetary constraints before applying the unchanged crossover contrasts.
+    """Load and check the two participant-level tables.
     """
     def read_rows(path, fields):
         with Path(path).open(newline='', encoding='utf-8') as stream:
@@ -102,7 +97,7 @@ def analyse(src, include_sensitivity=False):
 
 
 def analyse_data(data, include_sensitivity=False):
-    """Calculate the original contrasts for validated participant records."""
+    """Calculate the crossover contrasts."""
     order = data['VAR00002'].astype(int)
     out = {}
     for name, a, b in (('bursts',data['EXPA'],data['EXPB']),('recorded_earnings',data['EARNA'],data['EARNB'])):

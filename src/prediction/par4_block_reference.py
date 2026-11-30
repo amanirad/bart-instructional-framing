@@ -62,7 +62,7 @@ def block_marginal_log_score(pumps, explosion, posterior_draws):
 def beta_bernoulli_block_log_score(train_continue, train_stop,
                                    heldout_continue, heldout_stop,
                                    alpha0=0.5,beta0=0.5):
-    """Exact integrated M1 choice-path log score, NO binomial coefficient.
+    """Integrated M1 log probability of the ordered choice path.
 
     This is a prior-defined sensitivity to the previously reported plug-in
     Jeffreys-smoothed M1 policy, not a silent replacement of archived scores.

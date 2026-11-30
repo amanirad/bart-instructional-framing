@@ -4,7 +4,7 @@ src/models/hbayesdm/python/_bart_par4.py,hBayesDM 1.1.1 installed source,20daa3c
 src/models/hbayesdm/python/preprocess_funcs.py,hBayesDM 1.1.1 installed source,e2a96dce4782bf8e62845d1bd2997f70f64b2d96118cef55b1449f1fe5cabd91,Exact source bytes.
 src/models/hbayesdm/stan_files/pre/license.stan,hBayesDM upstream v1.1.1 include,9005b20ea66df16b24efe0508e1fd84080390bd9505c62f3f909a9084a4a83a5,Exact upstream blob dec428a6c95e76c5fea3a6ee49a4795ad69578a0.
 src/recovery/par4_simulator.py,Par4 simulation,826d003e3103c43e03f18f2dbcf86cd108ef28533c7613c74e84db803530b19e,Exact four computational functions; archival self-test omitted from runtime module.
-src/recovery/fixed_target_simulator.py,M4 simulation,9acccae3af889167c8cea78d06eb6166385f6896a585e19fa42e43763ffc5dee,Exact source bytes.
+src/recovery/fixed_target_simulator.py,M4 simulation,9acccae3af889167c8cea78d06eb6166385f6896a585e19fa42e43763ffc5dee,Original numerical implementation; comments and docstrings edited.
 src/posterior_predictive/synthetic_summary.py,G2/G3 shared summary,072fd09c15e3b523586086c487150ae6d8c47d1b1a2606dfdd88d560fd4481fa,Selected computational functions unchanged; removed HPC staging and submission code.
 src/posterior_predictive/own_generator.py,G2 own-generator PPC,c0f72341bb0aa63938ac11b326602ba6991f12c37d015b06135330bbcd88177e,Exact computational functions; simulation driver uses explicit posterior paths.
 src/mimicry/par4_to_fixed_target.py,G3 cross-model PPC,00acfe60a23ed6153eb2f401060300847f8d94dcf287434f0c62a02fc1741a82,Exact summary and seed functions; removed HPC wrappers.

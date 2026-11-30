@@ -1,4 +1,4 @@
-"""Cross-model predictive summaries for the prespecified synthetic replicate.
+"""Predictive summaries for Par4 fitted to M4 data.
 
 Group, subject, balloon, pump-level and ten-balloon-bin summaries retain the
 same exposure denominators and quantile definitions as the study.

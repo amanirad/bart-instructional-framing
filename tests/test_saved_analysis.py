@@ -1,4 +1,4 @@
-"""Regression checks for the transferred analysis functions, using small fixtures."""
+"""Test analysis functions with small example datasets."""
 import hashlib
 import json
 import math
