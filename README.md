@@ -30,7 +30,7 @@ The synthetic recovery experiments use 60 generating vectors per model and ten i
 
 ## Posterior samples
 
-The eight empirical fits contain 40,000 retained joint posterior draws across the two models, two conditions and two fitting windows. We provide the original chain arrays and sampler fields, together with the permuted Par4 draws and 500 predictive replicates per condition. The ten Par4 recovery fits provide 80,000 permuted joint draws and numerical fit reports. See the [posterior file guide](posteriors/README.md).
+The eight empirical fits contain 40,000 retained joint posterior draws across the two models, two conditions and two fitting windows. We provide the original chain arrays and sampler fields, together with the permuted Par4 draws and 500 predictive replicates per condition. The ten Par4 recovery fits provide 80,000 permuted joint draws and numerical fit reports. The ten fixed-target recovery fits provide 40,000 joint draws in their original chain order, along with scalar labels, Stan inputs and recovery tables. See the [posterior file guide](posteriors/README.md).
 
 ## Running the code
 
@@ -54,4 +54,4 @@ Full-session scores describe fit to the observed sessions. Temporal prediction u
 
 The [analysis guide](analyses/README.md) lists the workflows and numerical outputs. [Model fitting](analyses/model_fitting.md) describes the M0–M4 implementations and sampling settings. [Temporal prediction](analyses/temporal_prediction.md), [recovery and predictive checks](analyses/recovery_and_predictive_checks.md), and [saved-input analysis](analyses/saved_input_analysis.md) explain the required inputs and scoring conventions.
 
-The included tests and saved-result checks cover the released numerical inputs. The empirical posterior archives are included in `posteriors/`. The ten Par4 recovery archives are supplied in `posteriors/recovery/par4/`. Fixed-target recovery and cross-model replay use their corresponding synthetic-fit archives. Model refitting uses the sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.
+The included tests and saved-result checks cover the released numerical inputs. The empirical posterior archives are included in `posteriors/`. The Par4 and fixed-target recovery archives are supplied in `posteriors/recovery/`. Cross-model replay uses the corresponding cross-fit archives. Model refitting uses the sampler environment. The original hBayesDM 1.1.1 model files are provided with their upstream licence. The repository-wide code licence is pending.
